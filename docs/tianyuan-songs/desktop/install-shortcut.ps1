@@ -1,9 +1,11 @@
-#Requires -Version 5.1
-# 在 Windows 桌面建立「天圓文化歌曲」視窗捷徑
+﻿#Requires -Version 5.1
+# Create desktop shortcut for Tianyuan songs desktop app.
+# Saved as UTF-8 with BOM so Windows PowerShell 5.1 can read Traditional Chinese.
 $ErrorActionPreference = 'Stop'
 $Url = 'https://copyshae.github.io/-/tianyuan-songs/desktop/'
 $desk = [Environment]::GetFolderPath('Desktop')
 $utf8Bom = New-Object System.Text.UTF8Encoding $true
+$nl = [Environment]::NewLine
 
 function Find-Browser {
   $candidates = @(
@@ -34,11 +36,11 @@ $lnk.Description = '天圓文化歌曲電腦視窗版'
 $lnk.Save()
 
 $urlFile = Join-Path $desk '天圓文化歌曲.url'
-$urlBody = "[InternetShortcut]`r`nURL=$Url`r`n"
+$urlBody = '[InternetShortcut]' + $nl + 'URL=' + $Url + $nl
 [System.IO.File]::WriteAllText($urlFile, $urlBody, $utf8Bom)
 
 Write-Host '已建立桌面捷徑：'
-Write-Host "  $lnkPath"
-Write-Host "  $urlFile"
-Write-Host "正式網址：$Url"
+Write-Host ('  ' + $lnkPath)
+Write-Host ('  ' + $urlFile)
+Write-Host ('正式網址：' + $Url)
 Write-Host '雙擊「天圓文化歌曲」即可用獨立視窗開啟。'
