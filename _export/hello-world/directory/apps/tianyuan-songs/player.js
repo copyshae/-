@@ -61,9 +61,9 @@
     return "./drive-media/" + id;
   }
 
-  function previewUrl(song, karaoke, autoplay) {
+  function previewUrl(song, karaoke) {
     const id = karaoke && song.karaokeId ? song.karaokeId : song.id;
-    return "https://drive.google.com/file/d/" + id + "/preview" + (autoplay ? "?autoplay=1&_=" + Date.now() : "");
+    return "https://drive.google.com/file/d/" + id + "/preview";
   }
 
   const PRIORITY_ORDER = ["注入彩虹", "富有", "美麗天堂"];
@@ -243,9 +243,13 @@
       video.removeAttribute("src");
     }
     if (frame) {
-      frame.src = previewUrl(song, useKaraoke, !!play);
-      showVideo();
-      setStatus(play ? "正在播放「" + song.name + "」。若畫面變黑，請再按「播放」。" : "已載入「" + song.name + "」");
+      const url = previewUrl(song, useKaraoke);
+      frame.src = "about:blank";
+      setTimeout(() => {
+        frame.src = url;
+        showVideo();
+      }, 40);
+      setStatus("已載入「" + song.name + "」，請按播放器中的播放鍵");
     }
     if (history.replaceState) {
       const u = new URL(location.href);
@@ -260,7 +264,7 @@
     usingIframe = true;
     const frame = $("driveFrame");
     if (!frame) return;
-    frame.src = previewUrl(current, useKaraoke, true);
+    frame.src = previewUrl(current, useKaraoke);
     showVideo();
     setStatus("正在播放「" + current.name + "」。若畫面變黑，請再按「播放」。");
   }
