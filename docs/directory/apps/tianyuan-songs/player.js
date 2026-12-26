@@ -199,8 +199,14 @@
   function showVideo() {
     const video = $("video");
     const frame = $("driveFrame");
-    if (video) video.hidden = usingIframe;
-    if (frame) frame.hidden = !usingIframe;
+    if (video) {
+      video.hidden = true;
+      video.style.display = "none";
+    }
+    if (frame) {
+      frame.hidden = false;
+      frame.style.display = "block";
+    }
   }
 
   function playSongObj(song, play) {
@@ -209,10 +215,9 @@
       return false;
     }
     current = song;
-    usingIframe = false;
+    usingIframe = true;
     const video = $("video");
     const frame = $("driveFrame");
-    const url = mediaUrl(song, useKaraoke);
     setStatus("切換：" + song.name + (useKaraoke && song.karaokeId ? "（伴唱）" : ""));
     updateNow();
     try {
@@ -220,21 +225,18 @@
     } catch (_) {}
 
     if (video) {
-      video.pause();
+      try { video.pause(); } catch (_) {}
       video.removeAttribute("src");
-      video.src = url;
-      video.load();
-      showVideo();
-      if (play) {
-        const p = video.play();
-        if (p && p.catch) {
-          p.catch(() => setStatus("請再按一次播放（瀏覽器需手動開始）"));
-        }
+    }
+    if (frame) {
+      const url = previewUrl(song, useKaraoke);
+      if (frame.src !== url) frame.src = url;
+      else {
+        frame.src = "about:blank";
+        setTimeout(() => { frame.src = url; }, 30);
       }
-    } else if (frame) {
-      usingIframe = true;
-      frame.src = previewUrl(song, useKaraoke);
       showVideo();
+      setStatus(play ? "已載入「" + song.name + "」，請按播放器中的播放鍵" : "已載入「" + song.name + "」");
     }
     if (history.replaceState) {
       const u = new URL(location.href);
@@ -246,13 +248,7 @@
 
   function fallbackIframe() {
     if (!current) return;
-    usingIframe = true;
-    const frame = $("driveFrame");
-    if (frame) {
-      frame.src = previewUrl(current, useKaraoke);
-      showVideo();
-      setStatus("改用雲端預覽播放。播完請按「下一首」。");
-    }
+    playSongObj(current, true);
   }
 
   function playById(idOrName, play) {
@@ -278,19 +274,13 @@
   }
 
   function togglePlay() {
-    const video = $("video");
-    if (usingIframe || !video) {
-      if (current) playSongObj(current, true);
-      else if ($("songSelect") && $("songSelect").value) playById($("songSelect").value, true);
+    if (current) {
+      playSongObj(current, true);
       return;
     }
-    if (!video.src) {
-      if ($("songSelect") && $("songSelect").value) playById($("songSelect").value, true);
-      else if (queue[qIndex]) playSongObj(queue[qIndex].song, true);
-      return;
-    }
-    if (video.paused) video.play().catch(() => {});
-    else video.pause();
+    if ($("songSelect") && $("songSelect").value) playById($("songSelect").value, true);
+    else if (queue[qIndex]) playSongObj(queue[qIndex].song, true);
+    else setStatus("請先選擇歌曲");
   }
 
   function bindVideo() {
@@ -444,8 +434,9 @@
     find: findSong,
     play: (idOrName) => playById(idOrName, true),
     pause: () => {
-      const v = $("video");
-      if (v) v.pause();
+      const frame = $("driveFrame");
+      if (frame) frame.src = "about:blank";
+      setStatus("已停止播放");
     },
     next: () => jumpTo(qIndex + 1, true),
     prev: () => jumpTo(qIndex - 1, true),
