@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8c3e12" />
+  <meta name="description" content="天圓文化歌曲電腦視窗版：筆電與桌機可用滑鼠、鍵盤點選播放。" />
+  <link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png" />
+  <title>天圓文化歌曲｜電腦視窗版</title>
+  <style>
+    :root {
+      --ink: #3a2208; --muted: #7a5c3a; --accent: #8c3e12; --accent2: #c46e20;
+      --line: rgba(140,62,18,.22); --ok: #2d6a4f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Microsoft JhengHei UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      color: var(--ink); background: linear-gradient(180deg, #fff8ee, #f0d7b0);
+      display: flex; flex-direction: column; min-height: 100%;
+    }
+    header {
+      padding: .75rem 1rem .55rem; border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.75);
+    }
+    header h1 { font-size: 1.3rem; color: var(--accent); }
+    header .sub { font-size: .86rem; color: var(--muted); margin-top: .2rem; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: .4rem; padding: .55rem .85rem;
+      border-bottom: 1px solid var(--line); background: rgba(255,255,255,.55); align-items: center;
+    }
+    .toolbar button, .toolbar a, .controls button {
+      font: inherit; cursor: pointer; text-decoration: none;
+      border: 1px solid var(--line); background: #fff; color: var(--accent);
+      padding: .45rem .7rem; font-weight: 700; font-size: .88rem;
+    }
+    .toolbar button.primary, .controls button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .toolbar button.active { background: var(--accent); color: #fff; }
+    .toolbar input[type="search"] {
+      font: inherit; min-width: 14rem; flex: 1; padding: .45rem .6rem;
+      border: 1px solid var(--line); background: #fff;
+    }
+    .main { flex: 1; display: flex; min-height: 0; }
+    .side {
+      width: 24rem; border-right: 1px solid var(--line); background: rgba(255,255,255,.7);
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    .side .pad { padding: .65rem .75rem; }
+    select { width: 100%; font: inherit; font-size: 15px; padding: .5rem; border: 1px solid var(--line); background: #fff; }
+    .song-list { flex: 1; overflow-y: auto; }
+    .song-item {
+      display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line);
+      background: transparent; padding: .7rem .8rem; cursor: pointer; font: inherit; color: var(--ink);
+    }
+    .song-item.active { background: rgba(140,62,18,.12); }
+    .song-item .t { display: block; font-weight: 700; }
+    .song-item .m { display: block; margin-top: .12rem; font-size: .75rem; color: var(--muted); }
+    .stage { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: .85rem; }
+    .player-shell { flex: 1; min-height: 18rem; background: #111; border-radius: .4rem; overflow: hidden; position: relative; }
+    #video { display: none !important; }
+    #driveFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
+    [hidden] { display: none !important; }
+    .now { margin-top: .65rem; }
+    .now h2 { color: var(--accent); font-size: 1.1rem; }
+    .now p, .status, .hint { margin-top: .25rem; font-size: .82rem; color: var(--muted); }
+    .progress-bar { margin-top: .45rem; height: .35rem; background: rgba(140,62,18,.15); border-radius: 999px; overflow: hidden; }
+    .progress-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .controls { margin-top: .6rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    button.karaoke-on { background: var(--ok) !important; color: #fff !important; border-color: var(--ok) !important; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .empty { padding: .8rem; color: var(--muted); }
+    footer { padding: .4rem .85rem; font-size: .75rem; color: var(--muted); border-top: 1px solid var(--line); background: rgba(255,255,255,.65); }
+    footer a { color: var(--accent); }
+    @media (max-width: 900px) {
+      .main { flex-direction: column; }
+      .side { width: 100%; max-height: 42vh; border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body data-mode="desktop" data-catalog="../catalog.json" data-sw="../sw.js">
+  <header>
+    <h1>天圓文化歌曲｜電腦視窗版</h1>
+    <p class="sub">筆電／桌機用滑鼠點歌、鍵盤換歌。空白鍵暫停，左右鍵上下首，斜線鍵搜尋。</p>
+  </header>
+  <div class="toolbar">
+    <button type="button" class="active" data-filter="all">全部</button>
+    <button type="button" data-filter="master">導師親唱</button>
+    <button type="button" data-filter="other">其他演唱</button>
+    <button type="button" data-filter="karaoke">伴奏演奏</button>
+    <button type="button" data-filter="intro">前導片</button>
+    <input id="searchBox" type="search" placeholder="搜尋歌名、演唱者" aria-label="搜尋歌曲" />
+    <button type="button" id="btnStart" class="primary">開始連播</button>
+    <a href="../">手機完整版</a>
+  </div>
+  <div class="main">
+    <aside class="side">
+      <div class="pad">
+        <label for="songSelect">歌曲選單 <span id="listCount"></span></label>
+        <select id="songSelect" aria-label="歌曲選單"><option value="">— 載入中 —</option></select>
+        <button type="button" id="btnPlaySelected" class="primary" style="width:100%;margin-top:.45rem;padding:.5rem;border:1px solid #8c3e12;background:#8c3e12;color:#fff;font:inherit;font-weight:700;cursor:pointer;">▶ 播放所選歌曲</button>
+      </div>
+      <div class="song-list" id="songList" aria-label="可點選歌曲清單"></div>
+    </aside>
+    <section class="stage">
+      <div class="player-shell">
+        <video id="video" playsinline controls preload="metadata" hidden></video>
+        <iframe id="driveFrame" title="天圓文化歌曲預覽" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+      <div class="now">
+        <h2 id="nowTitle">準備播放</h2>
+        <p id="nowMeta">載入曲庫中…</p>
+        <div class="progress-bar" aria-hidden="true"><i id="progressFill"></i></div>
+      </div>
+      <div class="controls">
+        <button type="button" id="btnPrev" disabled>◀ 上一首</button>
+        <button type="button" id="btnPlay" class="primary">▶ 播放</button>
+        <button type="button" id="btnNext">下一首 ▶</button>
+        <button type="button" id="btnKaraoke">🎵 伴唱</button>
+        <button type="button" id="btnRestart">從頭播放</button>
+        <button type="button" id="btnRefresh">更新曲庫</button>
+        <span id="catalogMeta" style="margin-left:auto;align-self:center;color:var(--muted);font-size:.8rem;">—</span>
+      </div>
+      <p class="hint">程式操作：<code>TianyuanSongs.play("注入彩虹")</code> 或網址 <code>?play=注入彩虹</code>。曲庫檔：<code>../catalog.json</code></p>
+      <p class="status" id="statusLine"></p>
+    </section>
+  </div>
+  <footer>
+    正式網址：https://copyshae.github.io/-/tianyuan-songs/desktop/
+    · <a href="../share.html">加入主畫面說明</a>
+    · 來源 Google 雲端天圓文化歌曲資料夾
+  </footer>
+  <script src="../player.js"></script>
+</body>
+</html>

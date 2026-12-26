@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8c3e12" />
+  <meta name="apple-mobile-web-app-title" content="天圓文化歌曲" />
+  <link rel="apple-touch-icon" href="../icon-180.png" />
+  <title>加入主畫面｜天圓文化歌曲·簡易版</title>
+  <style>
+    :root { --accent: #8c3e12; --muted: #7a5c3a; }
+    body { font-family: "PingFang TC", "Noto Sans TC", sans-serif; margin: 0; padding: 2rem 1.2rem; background: #fff8e8; color: #3a2208; line-height: 1.6; }
+    .wrap { max-width: 22rem; margin: 0 auto; text-align: center; }
+    h1 { color: var(--accent); font-size: clamp(1rem, 5vw, 1.35rem); line-height: 1.35; }
+    p, ol { text-align: left; color: var(--muted); font-size: .92rem; }
+    .icon { width: 5rem; height: 5rem; border-radius: 1rem; margin: 1rem auto 0; }
+    a.btn { display: block; margin-top: .75rem; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: .95rem; border-radius: .35rem; }
+    .url { margin-top: .75rem; padding: .75rem; background: #fff; font-size: .8rem; word-break: break-all; text-align: left; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>天圓文化歌曲<br />簡易版·加入主畫面</h1>
+    <img class="icon" src="../icon-192.png" alt="天圓文化歌曲" />
+    <p>精簡介面：選歌即播。完整功能請用完整版或電腦視窗版。</p>
+    <div class="url" id="url">https://copyshae.github.io/-/tianyuan-songs/simple/</div>
+    <a class="btn" id="open" href="./index.html">打開簡易版</a>
+    <ol>
+      <li>iPhone：Safari → 分享 → <strong>加入主畫面</strong></li>
+      <li>Android：Chrome → ⋮ → <strong>加入主畫面</strong></li>
+    </ol>
+  </div>
+  <script>
+    var u = location.href.replace(/share\.html.*$/, "");
+    if (u.indexOf("http") !== 0) u = "https://copyshae.github.io/-/tianyuan-songs/simple/";
+    document.getElementById("url").textContent = u;
+    document.getElementById("open").href = u;
+  </script>
+</body>
+</html>

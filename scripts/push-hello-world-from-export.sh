@@ -44,6 +44,7 @@ copy_app daily-14 "$ROOT/docs/daily-14"
 copy_app doc-reader "$ROOT/docs/doc-reader"
 copy_app dizigui-41 "$ROOT/docs/dizigui-41"
 copy_app taiyang-music "$ROOT/docs/taiyang-music"
+copy_app tianyuan-songs "$ROOT/docs/tianyuan-songs"
 
 for n in 20 21 22 23 24 25 26 27 28 29; do
   f="$EXPORT/directory/202608/202608${n}-learning-log.html"

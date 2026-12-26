@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8c3e12" />
+  <meta name="apple-mobile-web-app-title" content="天圓文化歌曲" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>加入主畫面｜天圓文化歌曲</title>
+  <style>
+    :root { --accent: #8c3e12; --muted: #7a5c3a; }
+    body { font-family: "PingFang TC", "Noto Sans TC", sans-serif; margin: 0; padding: 2rem 1.2rem; background: #fff8e8; color: #3a2208; line-height: 1.6; }
+    .wrap { max-width: 24rem; margin: 0 auto; text-align: center; }
+    h1 { color: var(--accent); font-size: clamp(1.1rem, 5vw, 1.4rem); line-height: 1.35; }
+    p, ol { text-align: left; color: var(--muted); font-size: .92rem; }
+    .icon { width: 5.5rem; height: 5.5rem; border-radius: 1.1rem; margin: 1rem auto 0; }
+    a.btn { display: block; margin-top: 1rem; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 1rem; border-radius: .35rem; }
+    a.btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    .url { margin-top: .75rem; padding: .75rem; background: #fff; font-size: .8rem; word-break: break-all; text-align: left; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>天圓文化歌曲<br />加入主畫面</h1>
+    <img class="icon" src="icon-192.png" alt="天圓文化歌曲圖示" />
+    <p>手機可點選播放；筆電請用電腦視窗版。選好即播、連續播放、伴唱切換。</p>
+    <div class="url" id="url">https://copyshae.github.io/-/tianyuan-songs/</div>
+    <a class="btn" id="open" href="./index.html">打開天圓文化歌曲</a>
+    <a class="btn secondary" href="./desktop/">打開電腦視窗版</a>
+    <ol>
+      <li>iPhone：Safari 開啟上方網址 → 分享 → 加入主畫面（圖示名稱：天圓文化歌曲）</li>
+      <li>Android：Chrome 開啟 → ⋮ → 加入主畫面或安裝應用程式</li>
+      <li>筆電：用瀏覽器打開電腦視窗版，即可滑鼠點歌、鍵盤換歌</li>
+    </ol>
+  </div>
+  <script>
+    var u = location.href.replace(/share\.html.*$/, "");
+    if (u.indexOf("http") !== 0) u = "https://copyshae.github.io/-/tianyuan-songs/";
+    document.getElementById("url").textContent = u;
+    document.getElementById("open").href = u;
+  </script>
+</body>
+</html>

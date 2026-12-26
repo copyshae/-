@@ -1,0 +1,20 @@
+{
+  "id": "/-/tianyuan-songs/",
+  "name": "天圓文化歌曲",
+  "short_name": "天圓文化歌曲",
+  "description": "天圓文化歌曲選單點選播放：手機與筆電都能用，可連續播放、伴唱切換。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8e8",
+  "theme_color": "#8c3e12",
+  "lang": "zh-Hant",
+  "categories": ["music", "education"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
