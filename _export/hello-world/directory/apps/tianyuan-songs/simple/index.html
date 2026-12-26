@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8c3e12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="天圓文化歌曲" />
+  <meta name="description" content="天圓文化歌曲簡易播放：選歌即播，介面精簡。" />
+  <link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="../icon-180.png" />
+  <title>天圓文化歌曲｜簡易版</title>
+  <style>
+    :root { --accent: #8c3e12; --muted: #7a5c3a; --line: rgba(140,62,18,.2); --card: rgba(255,255,255,.78); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", sans-serif; color: #3a2208; line-height: 1.55;
+      background: linear-gradient(180deg, #fffbf0, #f3ddb8);
+      padding: env(safe-area-inset-top) 1rem env(safe-area-inset-bottom);
+    }
+    .wrap { max-width: 26rem; margin: 0 auto; padding-bottom: 2rem; }
+    h1 { text-align: center; font-size: clamp(1.05rem, 4.6vw, 1.35rem); color: var(--accent); margin-top: .5rem; }
+    .sub { text-align: center; font-size: .82rem; color: var(--muted); margin: .25rem 0 .7rem; }
+    label { display: block; font-size: .78rem; color: var(--muted); margin-bottom: .25rem; }
+    select, button, input[type="search"] {
+      width: 100%; font: inherit; font-size: 16px; padding: .65rem; border: 1px solid var(--line); border-radius: .35rem;
+    }
+    select, input[type="search"] { background: #fff; margin-bottom: .45rem; }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; cursor: pointer; }
+    .player { margin-top: .85rem; background: #111; border-radius: .45rem; overflow: hidden; aspect-ratio: 16/9; }
+    #video, #driveFrame { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+    .now { margin-top: .65rem; padding: .65rem .75rem; background: var(--card); border: 1px solid var(--line); border-radius: .35rem; font-size: .88rem; }
+    .now strong { color: var(--accent); }
+    .foot, .status { margin-top: .8rem; font-size: .78rem; color: var(--muted); text-align: center; }
+    .foot a { color: var(--accent); }
+    .song-list { display: none; }
+    @media (min-width: 900px) {
+      .wrap { max-width: 42rem; }
+    }
+  </style>
+</head>
+<body data-mode="simple" data-catalog="../catalog.json" data-sw="./sw.js">
+  <div class="wrap">
+    <h1>天圓文化歌曲<br /><span style="font-size:.85em;font-weight:600">簡易版</span></h1>
+    <p class="sub">選歌即播 · 手機與筆電都能用</p>
+    <label for="searchBox">搜尋</label>
+    <input id="searchBox" type="search" placeholder="輸入歌名" />
+    <label for="songSelect">選擇歌曲</label>
+    <select id="songSelect" aria-label="歌曲選單"><option value="">— 載入中 —</option></select>
+    <button type="button" id="btnPlay" class="primary">▶ 播放</button>
+    <div class="player">
+      <video id="video" playsinline controls preload="metadata" crossorigin="anonymous"></video>
+      <iframe id="driveFrame" title="天圓文化歌曲預覽" hidden allow="autoplay"></iframe>
+    </div>
+    <p class="now" id="nowLine">尚未播放</p>
+    <div class="song-list" id="songList"></div>
+    <p class="status" id="statusLine"></p>
+    <p class="foot">
+      完整功能 → <a href="../">手機完整版</a>
+      · <a href="../desktop/">電腦視窗版</a>
+      · <a href="./share.html">加入主畫面</a>
+    </p>
+  </div>
+  <script src="../player.js"></script>
+</body>
+</html>
