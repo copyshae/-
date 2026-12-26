@@ -58,7 +58,7 @@
   function mediaUrl(song, karaoke) {
     const id = mediaFileId(song, karaoke);
     if (!id) return "";
-    return "./drive-media/" + id;
+    return "https://www.googleapis.com/drive/v3/files/" + id + "?alt=media&key=AIzaSyAWGrfCCr7albM3lmCc937gx4uIphbpeKQ";
   }
 
   function previewUrl(song, karaoke) {
@@ -243,30 +243,15 @@
       fallbackIframe();
       return true;
     }
-    const startNative = () => {
-      video.src = mediaUrl(song, useKaraoke);
-      video.load();
-      showVideo();
-      if (play) {
-        const p = video.play();
-        if (p && p.catch) p.catch(() => setStatus("請再按一次「播放」"));
-      } else {
-        setStatus("已載入「" + song.name + "」，按「播放」開始");
-      }
-    };
-    if (navigator.serviceWorker) {
-      navigator.serviceWorker.ready.then(() => {
-        if (navigator.serviceWorker.controller) startNative();
-        else {
-          const once = () => startNative();
-          navigator.serviceWorker.addEventListener("controllerchange", once, { once: true });
-          setTimeout(() => {
-            if (!video.getAttribute("src")) startNative();
-          }, 1500);
-        }
-      }).catch(() => fallbackIframe());
+    video.src = mediaUrl(song, useKaraoke);
+    video.load();
+    showVideo();
+    if (play) {
+      const p = video.play();
+      if (p && p.catch) p.catch(() => setStatus("請再按一次「播放」"));
+      else setStatus("正在播放「" + song.name + "」");
     } else {
-      fallbackIframe();
+      setStatus("已載入「" + song.name + "」，按「播放」開始");
     }
     if (history.replaceState) {
       const u = new URL(location.href);
