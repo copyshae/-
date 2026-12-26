@@ -21,7 +21,8 @@ UA = "Mozilla/5.0 (compatible; tianyuan-songs-catalog/1.0)"
 ENTRY_RE = re.compile(
     r'<div class="flip-entry" id="entry-([^"]+)"[\s\S]*?<div class="flip-entry-title">([^<]*)</div>'
 )
-PRIORITY_NAMES = {"注入彩虹": 3, "富有": 3}
+PRIORITY_NAMES = {"注入彩虹": 3, "富有": 3, "美麗天堂": 3}
+PRIORITY_ORDER = {"注入彩虹": 0, "富有": 1, "美麗天堂": 2}
 
 
 def fetch(url: str) -> str:
@@ -147,9 +148,11 @@ def sort_songs(songs: list[dict]) -> list[dict]:
 
     def key(s: dict):
         pri = 0 if s.get("repeat") == 3 else 1
+        pri_rank = PRIORITY_ORDER.get(s.get("name") or "", 9)
         vocal_rank = 0 if s.get("performer") == "master" else 1
         return (
             pri,
+            pri_rank,
             kind_order.get(s.get("kind"), 9),
             vocal_rank,
             s.get("name") or "",

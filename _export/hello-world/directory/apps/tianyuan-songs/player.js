@@ -63,6 +63,13 @@
     return "https://drive.google.com/file/d/" + id + "/preview";
   }
 
+  const PRIORITY_ORDER = ["注入彩虹", "富有", "美麗天堂"];
+
+  function priorityRank(song) {
+    const i = PRIORITY_ORDER.indexOf(song && song.name);
+    return i < 0 ? 99 : i;
+  }
+
   function buildQueue(list) {
     const src = list || songs();
     const ordered = [];
@@ -72,7 +79,11 @@
         ordered.push({ song: s, pass: i + 1, total: n });
       }
     };
-    src.filter((s) => s.kind === "vocal" && s.repeat === 3).forEach((s) => add(s, 3));
+    src
+      .filter((s) => s.kind === "vocal" && s.repeat === 3)
+      .slice()
+      .sort((a, b) => priorityRank(a) - priorityRank(b))
+      .forEach((s) => add(s, 3));
     src.filter((s) => s.kind === "vocal" && s.repeat !== 3 && s.performer === "master").forEach((s) => add(s, 1));
     src.filter((s) => s.kind === "vocal" && s.repeat !== 3 && s.performer !== "master").forEach((s) => add(s, 1));
     src.filter((s) => s.kind === "intro").forEach((s) => add(s, 1));
@@ -97,7 +108,7 @@
     if (!sel) return;
     const list = visibleSongs();
     const groups = [
-      { label: "優先連播 ×3", items: list.filter((s) => s.kind === "vocal" && s.repeat === 3) },
+      { label: "優先連播 ×3", items: list.filter((s) => s.kind === "vocal" && s.repeat === 3).slice().sort((a, b) => priorityRank(a) - priorityRank(b)) },
       { label: "導師親唱", items: list.filter((s) => s.kind === "vocal" && s.repeat !== 3 && s.performer === "master") },
       { label: "其他演唱者", items: list.filter((s) => s.kind === "vocal" && s.repeat !== 3 && s.performer === "other") },
       { label: "伴奏／演奏", items: list.filter((s) => s.kind === "karaoke" || s.kind === "instrumental") },
