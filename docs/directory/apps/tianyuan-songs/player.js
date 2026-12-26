@@ -229,7 +229,7 @@
       return false;
     }
     current = song;
-    usingIframe = true;
+    usingIframe = false;
     const video = $("video");
     const frame = $("driveFrame");
     setStatus("切換：" + song.name + (useKaraoke && song.karaokeId ? "（伴唱）" : ""));
@@ -238,15 +238,35 @@
       localStorage.setItem(STORE + "-last", song.id);
     } catch (_) {}
 
-    if (video) {
-      try { video.pause(); } catch (_) {}
-      video.removeAttribute("src");
+    if (frame) frame.src = "about:blank";
+    if (!video) {
+      fallbackIframe();
+      return true;
     }
-    if (frame) {
-      const url = previewUrl(song, useKaraoke);
-      if (frame.getAttribute("src") !== url) frame.src = url;
+    const startNative = () => {
+      video.src = mediaUrl(song, useKaraoke);
+      video.load();
       showVideo();
-      setStatus("已載入「" + song.name + "」，請按播放器中的播放鍵");
+      if (play) {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => setStatus("請再按一次「播放」"));
+      } else {
+        setStatus("已載入「" + song.name + "」，按「播放」開始");
+      }
+    };
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.ready.then(() => {
+        if (navigator.serviceWorker.controller) startNative();
+        else {
+          const once = () => startNative();
+          navigator.serviceWorker.addEventListener("controllerchange", once, { once: true });
+          setTimeout(() => {
+            if (!video.getAttribute("src")) startNative();
+          }, 1500);
+        }
+      }).catch(() => fallbackIframe());
+    } else {
+      fallbackIframe();
     }
     if (history.replaceState) {
       const u = new URL(location.href);
@@ -325,6 +345,10 @@
       return;
     }
     shell.classList.add("is-full");
+    const video = $("video");
+    if (video && !usingIframe && video.webkitEnterFullscreen) {
+      try { video.webkitEnterFullscreen(); } catch (_) {}
+    }
     syncFullscreenBtn();
     setStatus("已放大全螢幕，按「離開全螢幕」可返回");
   }
