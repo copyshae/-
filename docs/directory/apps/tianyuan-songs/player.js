@@ -58,7 +58,7 @@
   function mediaUrl(song, karaoke) {
     const id = mediaFileId(song, karaoke);
     if (!id) return "";
-    return "https://www.googleapis.com/drive/v3/files/" + id + "?alt=media&key=AIzaSyAWGrfCCr7albM3lmCc937gx4uIphbpeKQ";
+    return "https://www.googleapis.com/drive/v3/files/" + id + "?alt=media&key=AIzaSyAWGrfCCr7albM3lmCc937gx4uIphbpeKQ&filename=song.mp4";
   }
 
   function previewUrl(song, karaoke) {
@@ -338,6 +338,40 @@
     setStatus("已放大全螢幕，按「離開全螢幕」可返回");
   }
 
+  function castToTv() {
+    const video = $("video");
+    if (!current) {
+      setStatus("請先選擇歌曲，再按「投影到電視」");
+      return;
+    }
+    if (!video) {
+      setStatus("目前沒有可投影的影片");
+      return;
+    }
+    if (usingIframe || !video.getAttribute("src")) playSongObj(current, true);
+    const start = video.paused ? video.play() : Promise.resolve();
+    Promise.resolve(start).catch(() => {}).then(() => {
+      if (typeof video.webkitShowPlaybackTargetPicker === "function") {
+        try {
+          video.webkitShowPlaybackTargetPicker();
+          setStatus("請選擇要投影的電視。手機與電視需在同一個 Wi-Fi。");
+        } catch (_) {
+          setStatus("無法開啟投影選單。請確認手機與電視在同一個 Wi-Fi。");
+        }
+        return;
+      }
+      if (video.remote && typeof video.remote.prompt === "function") {
+        video.remote.prompt().then(() => {
+          setStatus("已送到電視。若電視沒有畫面，請確認兩邊在同一個 Wi-Fi。");
+        }).catch(() => {
+          setStatus("沒有完成投影。請確認手機與電視在同一個 Wi-Fi，並開啟電視的投放。");
+        });
+        return;
+      }
+      setStatus("這個瀏覽器沒有投影選單。請讓手機與電視連同一個 Wi-Fi，再用系統的「螢幕鏡像輸出」或「投放」。");
+    });
+  }
+
   function togglePlay() {
     const video = $("video");
     if (usingIframe || !video) {
@@ -494,6 +528,7 @@
     }
     if ($("btnRefresh")) $("btnRefresh").addEventListener("click", () => loadCatalog());
     if ($("btnFullscreen")) $("btnFullscreen").addEventListener("click", toggleFullscreen);
+    if ($("btnCast")) $("btnCast").addEventListener("click", castToTv);
     if ($("btnExitFull")) $("btnExitFull").addEventListener("click", toggleFullscreen);
 
     document.addEventListener("fullscreenchange", () => {

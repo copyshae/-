@@ -1,5 +1,5 @@
 /* 天圓文化歌曲 */
-const CACHE = "tianyuan-songs-v10";
+const CACHE = "tianyuan-songs-v11";
 const ASSETS = [
   "./",
   "./index.html",
