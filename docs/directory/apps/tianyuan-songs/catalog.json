@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T15:39:06Z",
+  "updatedAt": "2026-12-26T15:53:23Z",
   "name": "天圓文化歌曲",
   "sourceFolderId": "1ktDtqFbOfNW8h0hlA1dQpLb1RQo1XiVv",
   "sourceFolderUrl": "https://drive.google.com/drive/folders/1ktDtqFbOfNW8h0hlA1dQpLb1RQo1XiVv",
@@ -13,6 +13,21 @@
     "intro": 4
   },
   "songs": [
+    {
+      "id": "1Wn0ZW0XmXI0y7FrUmRzdZN-EOvQN05NS",
+      "name": "注入彩虹",
+      "title": "〈注入彩虹〉太陽盛德導師演唱版",
+      "fileName": "〈注入彩虹〉太陽盛德導師演唱版.mp4",
+      "folder": "",
+      "kind": "vocal",
+      "performer": "master",
+      "performerLabel": "太陽盛德導師",
+      "repeat": 3,
+      "size": 53275089,
+      "previewUrl": "https://drive.google.com/file/d/1Wn0ZW0XmXI0y7FrUmRzdZN-EOvQN05NS/preview",
+      "openUrl": "https://drive.google.com/file/d/1Wn0ZW0XmXI0y7FrUmRzdZN-EOvQN05NS/view",
+      "mediaUrl": "https://drive.usercontent.google.com/download?id=1Wn0ZW0XmXI0y7FrUmRzdZN-EOvQN05NS&export=download&confirm=t"
+    },
     {
       "id": "1GWwcC99ETJB3EyHW-mHWdLq32n2huFVG",
       "name": "富有",
@@ -29,19 +44,19 @@
       "mediaUrl": "https://drive.usercontent.google.com/download?id=1GWwcC99ETJB3EyHW-mHWdLq32n2huFVG&export=download&confirm=t"
     },
     {
-      "id": "1Wn0ZW0XmXI0y7FrUmRzdZN-EOvQN05NS",
-      "name": "注入彩虹",
-      "title": "〈注入彩虹〉太陽盛德導師演唱版",
-      "fileName": "〈注入彩虹〉太陽盛德導師演唱版.mp4",
+      "id": "1Lb_2aCepRMfGC4rII8cAFekTDCGeMb3b",
+      "name": "美麗天堂",
+      "title": "〈美麗天堂〉太陽盛德導師演唱版",
+      "fileName": "〈美麗天堂〉太陽盛德導師演唱版.mp4",
       "folder": "",
       "kind": "vocal",
       "performer": "master",
       "performerLabel": "太陽盛德導師",
       "repeat": 3,
-      "size": 53275089,
-      "previewUrl": "https://drive.google.com/file/d/1Wn0ZW0XmXI0y7FrUmRzdZN-EOvQN05NS/preview",
-      "openUrl": "https://drive.google.com/file/d/1Wn0ZW0XmXI0y7FrUmRzdZN-EOvQN05NS/view",
-      "mediaUrl": "https://drive.usercontent.google.com/download?id=1Wn0ZW0XmXI0y7FrUmRzdZN-EOvQN05NS&export=download&confirm=t"
+      "size": 22220821,
+      "previewUrl": "https://drive.google.com/file/d/1Lb_2aCepRMfGC4rII8cAFekTDCGeMb3b/preview",
+      "openUrl": "https://drive.google.com/file/d/1Lb_2aCepRMfGC4rII8cAFekTDCGeMb3b/view",
+      "mediaUrl": "https://drive.usercontent.google.com/download?id=1Lb_2aCepRMfGC4rII8cAFekTDCGeMb3b&export=download&confirm=t"
     },
     {
       "id": "1Vy2r2fx19zvXFcqpXwWnoya-UPv0MGJM",
@@ -667,21 +682,6 @@
       "previewUrl": "https://drive.google.com/file/d/10yM0W1w-8JyTNNGD_fD1YPY_gfZF5MVx/preview",
       "openUrl": "https://drive.google.com/file/d/10yM0W1w-8JyTNNGD_fD1YPY_gfZF5MVx/view",
       "mediaUrl": "https://drive.usercontent.google.com/download?id=10yM0W1w-8JyTNNGD_fD1YPY_gfZF5MVx&export=download&confirm=t"
-    },
-    {
-      "id": "1Lb_2aCepRMfGC4rII8cAFekTDCGeMb3b",
-      "name": "美麗天堂",
-      "title": "〈美麗天堂〉太陽盛德導師演唱版",
-      "fileName": "〈美麗天堂〉太陽盛德導師演唱版.mp4",
-      "folder": "",
-      "kind": "vocal",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師",
-      "repeat": 1,
-      "size": 22220821,
-      "previewUrl": "https://drive.google.com/file/d/1Lb_2aCepRMfGC4rII8cAFekTDCGeMb3b/preview",
-      "openUrl": "https://drive.google.com/file/d/1Lb_2aCepRMfGC4rII8cAFekTDCGeMb3b/view",
-      "mediaUrl": "https://drive.usercontent.google.com/download?id=1Lb_2aCepRMfGC4rII8cAFekTDCGeMb3b&export=download&confirm=t"
     },
     {
       "id": "1Dsm-1oo8Iz9qKEQEgIubJ1bdvlMXrTQH",
