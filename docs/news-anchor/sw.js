@@ -1,11 +1,12 @@
 /* Google 新聞虛擬主播｜離線快取 */
-const CACHE = "news-anchor-v25";
+const CACHE = "news-anchor-v26";
 const ASSETS = [
   "./",
   "./index.html",
   "./share.html",
   "./tts-voices.js",
   "./tts-azure.js",
+  "./tts-gemini.js",
   "./news-cache.json",
   "./manifest.json",
   "./icon-180.png",

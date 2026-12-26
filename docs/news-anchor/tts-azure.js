@@ -93,6 +93,7 @@
   function pickVoice(opts) {
     var pref = loadPref();
     var gender = (opts && opts.gender) || "F";
+    if (opts && opts.azureVoice) return opts.azureVoice;
     return gender === "M" ? pref.voiceM : pref.voiceF;
   }
 
