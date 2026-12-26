@@ -354,7 +354,7 @@
       if (typeof video.webkitShowPlaybackTargetPicker === "function") {
         try {
           video.webkitShowPlaybackTargetPicker();
-          setStatus("請選擇要投影的電視。手機與電視需在同一個 Wi-Fi。");
+          setStatus("請在清單中選電視。不要選 HomePod。手機與電視需在同一個 Wi-Fi。");
         } catch (_) {
           setStatus("無法開啟投影選單。請確認手機與電視在同一個 Wi-Fi。");
         }
