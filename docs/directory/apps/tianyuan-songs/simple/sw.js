@@ -1,4 +1,4 @@
-const CACHE = "tianyuan-songs-simple-v11";
+const CACHE = "tianyuan-songs-simple-v12";
 const ASSETS = ["./", "./index.html", "./share.html", "../catalog.json", "../player.js"];
 
 function driveIdFromUrl(url) {
