@@ -341,7 +341,7 @@
   function castToTv() {
     const video = $("video");
     if (!current) {
-      setStatus("請先選擇歌曲，再按「投影到電視」");
+      setStatus("請先選擇歌曲，再按「投影到這台電視」");
       return;
     }
     if (!video) {
@@ -354,7 +354,7 @@
       if (typeof video.webkitShowPlaybackTargetPicker === "function") {
         try {
           video.webkitShowPlaybackTargetPicker();
-          setStatus("請在清單中選電視。不要選 HomePod。手機與電視需在同一個 Wi-Fi。");
+          setStatus("請選 MiraAir-A12BC5。不要選 HomePod。");
         } catch (_) {
           setStatus("無法開啟投影選單。請確認手機與電視在同一個 Wi-Fi。");
         }
