@@ -244,11 +244,8 @@
     }
     if (frame) {
       const url = previewUrl(song, useKaraoke);
-      frame.src = "about:blank";
-      setTimeout(() => {
-        frame.src = url;
-        showVideo();
-      }, 40);
+      if (frame.getAttribute("src") !== url) frame.src = url;
+      showVideo();
       setStatus("已載入「" + song.name + "」，請按播放器中的播放鍵");
     }
     if (history.replaceState) {
