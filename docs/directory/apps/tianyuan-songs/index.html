@@ -123,7 +123,7 @@
 
       <section>
         <div class="player-shell">
-          <video id="video" playsinline controls preload="metadata"></video>
+          <video id="video" playsinline controls preload="metadata" x-webkit-airplay="allow"></video>
           <iframe id="driveFrame" title="天圓文化歌曲預覽" hidden allow="autoplay; encrypted-media; fullscreen" allowfullscreen webkitallowfullscreen></iframe>
           <button type="button" class="exit-full" id="btnExitFull">離開全螢幕</button>
         </div>
@@ -138,6 +138,7 @@
           <button type="button" id="btnNext">下一首 ▶</button>
         </div>
         <button type="button" id="btnFullscreen" class="primary" style="width:100%;margin-top:.45rem;">⛶ 全螢幕</button>
+        <button type="button" id="btnCast" class="primary" style="width:100%;margin-top:.45rem;">投影到電視</button>
         <div class="toolbar">
           <button type="button" id="btnStart" class="primary">開始連播</button>
           <button type="button" id="btnKaraoke">🎵 伴唱</button>
@@ -146,7 +147,7 @@
           <span class="meta" id="catalogMeta">—</span>
         </div>
         <p class="hint">
-          點清單或下拉選單即可播放。筆電可用空白鍵暫停、左右鍵換歌、斜線鍵搜尋。
+          點清單或下拉選單即可播放。筆電可用空白鍵暫停、左右鍵換歌、斜線鍵搜尋。投影前請讓手機與電視連同一個 Wi-Fi，再按「投影到電視」。
           程式可讀 <code>catalog.json</code>，或呼叫 <code>TianyuanSongs.play("注入彩虹")</code>，網址也可加 <code>?play=歌名</code>。
           <br /><a href="./desktop/">打開筆電視窗版</a>
           · <a href="./simple/">簡易版</a>
@@ -157,6 +158,6 @@
     </div>
     <p class="foot">來源：Google 雲端「天圓文化」歌曲資料夾 · 正式網址 https://copyshae.github.io/-/tianyuan-songs/</p>
   </div>
-  <script src="./player.js?v=10"></script>
+  <script src="./player.js?v=11"></script>
 </body>
 </html>

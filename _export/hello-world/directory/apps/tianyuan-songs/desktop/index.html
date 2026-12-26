@@ -112,7 +112,7 @@
     </aside>
     <section class="stage">
       <div class="player-shell">
-        <video id="video" playsinline controls preload="metadata"></video>
+        <video id="video" playsinline controls preload="metadata" x-webkit-airplay="allow"></video>
         <iframe id="driveFrame" title="天圓文化歌曲預覽" hidden allow="autoplay; encrypted-media; fullscreen" allowfullscreen webkitallowfullscreen></iframe>
         <button type="button" class="exit-full" id="btnExitFull">離開全螢幕</button>
       </div>
@@ -126,6 +126,7 @@
         <button type="button" id="btnPlay" class="primary">▶ 播放</button>
         <button type="button" id="btnNext">下一首 ▶</button>
         <button type="button" id="btnFullscreen" class="primary">⛶ 全螢幕</button>
+        <button type="button" id="btnCast" class="primary">投影到電視</button>
         <button type="button" id="btnKaraoke">🎵 伴唱</button>
         <button type="button" id="btnRestart">從頭播放</button>
         <button type="button" id="btnRefresh">更新曲庫</button>
@@ -140,6 +141,6 @@
     · <a href="../share.html">加入主畫面說明</a>
     · 來源 Google 雲端天圓文化歌曲資料夾
   </footer>
-  <script src="../player.js?v=10"></script>
+  <script src="../player.js?v=11"></script>
 </body>
 </html>

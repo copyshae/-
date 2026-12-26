@@ -61,11 +61,12 @@
     <select id="songSelect" aria-label="歌曲選單"><option value="">— 載入中 —</option></select>
     <button type="button" id="btnPlay" class="primary">▶ 播放</button>
     <div class="player">
-      <video id="video" playsinline controls preload="metadata"></video>
+      <video id="video" playsinline controls preload="metadata" x-webkit-airplay="allow"></video>
       <iframe id="driveFrame" title="天圓文化歌曲預覽" hidden allow="autoplay; encrypted-media; fullscreen" allowfullscreen webkitallowfullscreen></iframe>
       <button type="button" class="exit-full" id="btnExitFull">離開全螢幕</button>
     </div>
     <button type="button" id="btnFullscreen" class="primary" style="margin-top:.45rem;">⛶ 全螢幕</button>
+    <button type="button" id="btnCast" class="primary" style="margin-top:.45rem;">投影到電視</button>
     <p class="now" id="nowLine">尚未播放</p>
     <div class="song-list" id="songList"></div>
     <p class="status" id="statusLine"></p>
@@ -75,6 +76,6 @@
       · <a href="./share.html">加入主畫面</a>
     </p>
   </div>
-  <script src="../player.js?v=10"></script>
+  <script src="../player.js?v=11"></script>
 </body>
 </html>
