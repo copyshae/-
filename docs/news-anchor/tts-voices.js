@@ -95,6 +95,24 @@
     } catch (e) { return false; }
   }
 
+  // iPhone 靜音鍵會讓網頁語音無聲；設成 playback 後較能像影片一樣出聲（Safari 16.4+）
+  function setPlaybackSession() {
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+        navigator.audioSession.type = "playback";
+      }
+    } catch (e) {}
+  }
+
+  function synthBusy() {
+    try {
+      var s = global.speechSynthesis;
+      return !!(s && (s.speaking || s.pending || s.paused));
+    } catch (e) {
+      return false;
+    }
+  }
+
   function makeChoice(id, voice, pitch, gender, label, synthetic, rate) {
     return {
       id: id,
@@ -440,6 +458,7 @@
   let speakKeepAliveTimer = null;
   let statusListeners = [];
   let speakOptsActive = null;
+  let lastCancelAt = 0;
 
   function listEnVoices() {
     try {
@@ -543,7 +562,8 @@
 
   function startKeepAlive() {
     clearKeepAlive();
-    // Chrome 長語音偶發靜默中斷：短暫 pause/resume 保活
+    // iOS 的 pause/resume 常讓後續語音整段無聲，只在非 iOS 保活
+    if (isIOS()) return;
     speakKeepAliveTimer = setInterval(function () {
       if (!speakActive || speakPaused) return;
       try {
@@ -592,7 +612,13 @@
     speakActive = false;
     speakOptsActive = null;
     clearKeepAlive();
-    try { global.speechSynthesis && global.speechSynthesis.cancel(); } catch (e) {}
+    // 閒置時不要 cancel：iOS 上 cancel 後立刻 speak 常會整段無聲
+    try {
+      if (synthBusy()) {
+        global.speechSynthesis.cancel();
+        lastCancelAt = Date.now();
+      }
+    } catch (e) {}
     notifySpeakStatus({ reason: "stop" });
   }
 
@@ -631,6 +657,7 @@
 
   function makeUtterance(chunk, settings, opts) {
     const u = new SpeechSynthesisUtterance(String(chunk || ""));
+    u.volume = 1;
     u.rate = (opts && opts.rate) || settings.rate || 0.95;
     u.pitch = (opts && opts.pitch) || settings.pitch || 1;
     if (settings.voice) {
@@ -656,38 +683,55 @@
     const settings = resolveSpeakSettings(speakOptsActive || {});
     const chunk = speakChunks[speakIndex];
     const u = makeUtterance(chunk, settings, speakOptsActive || {});
+    let started = false;
+    let retried = false;
+    u.onstart = function () { started = true; };
     u.onend = function () {
       if (sessionId !== speakSession) return;
       if (speakPaused) return;
       speakIndex += 1;
       notifySpeakStatus({ reason: "progress" });
-      // 小間隔，讓取消／暫停更容易插入
-      setTimeout(function () { speakNextChunk(sessionId); }, 40);
+      setTimeout(function () { speakNextChunk(sessionId); }, isIOS() ? 80 : 40);
     };
     u.onerror = function () {
       if (sessionId !== speakSession) return;
       if (speakPaused) return;
       speakIndex += 1;
-      setTimeout(function () { speakNextChunk(sessionId); }, 40);
+      setTimeout(function () { speakNextChunk(sessionId); }, isIOS() ? 80 : 40);
     };
-    try {
-      global.speechSynthesis.speak(u);
-    } catch (e) {
-      speakIndex += 1;
-      setTimeout(function () { speakNextChunk(sessionId); }, 40);
+    function fireSpeak(utter) {
+      setPlaybackSession();
+      try {
+        if (global.speechSynthesis.paused) global.speechSynthesis.resume();
+      } catch (e) {}
+      try {
+        global.speechSynthesis.speak(utter);
+      } catch (e) {
+        speakIndex += 1;
+        setTimeout(function () { speakNextChunk(sessionId); }, 40);
+      }
     }
+    fireSpeak(u);
+    // iOS 偶發 speak 後完全沒開始：短暫後重試一次
+    setTimeout(function () {
+      if (sessionId !== speakSession || speakPaused || started || retried) return;
+      if (synthBusy()) { started = true; return; }
+      retried = true;
+      const retry = makeUtterance(chunk, settings, speakOptsActive || {});
+      retry.onstart = u.onstart;
+      retry.onend = u.onend;
+      retry.onerror = u.onerror;
+      fireSpeak(retry);
+    }, isIOS() ? 420 : 700);
     notifySpeakStatus({ reason: "speaking" });
   }
 
   function unlockSpeech() {
+    setPlaybackSession();
     if (!global.speechSynthesis) return false;
     try {
       global.speechSynthesis.getVoices();
-      var u = new SpeechSynthesisUtterance("\u200b");
-      u.volume = 0.01;
-      u.rate = 1;
-      u.lang = "zh-TW";
-      global.speechSynthesis.speak(u);
+      if (global.speechSynthesis.paused) global.speechSynthesis.resume();
     } catch (e) {}
     return true;
   }
@@ -697,6 +741,7 @@
       alert("此瀏覽器不支援語音讀誦，請用 Chrome／Edge／Safari。");
       return false;
     }
+    setPlaybackSession();
     stopSpeakQueue();
     speakOptsActive = opts ? Object.assign({}, opts) : null;
     const maxLen = (opts && opts.maxLen) || (/^en/i.test((opts && opts.lang) || "") ? 160 : 120);
@@ -710,7 +755,11 @@
     speakActive = true;
     startKeepAlive();
     notifySpeakStatus({ reason: "start" });
-    speakNextChunk(sessionId);
+    // 只有剛 cancel 過才稍候再唸；第一次點擊要立刻 speak，否則 iPhone 會判定非使用者操作而無聲
+    var wait = 0;
+    if ((Date.now() - lastCancelAt) < 250) wait = isIOS() ? 180 : 60;
+    if (wait) setTimeout(function () { speakNextChunk(sessionId); }, wait);
+    else speakNextChunk(sessionId);
     return true;
   }
 

@@ -458,7 +458,7 @@
       <label for="ttsVoice">語音</label>
       <select id="ttsVoice"></select>
       <div class="actions"><button type="button" id="ttsPreview">試聽自然口吻</button></div>
-      <p class="hint" id="ttsVoiceHint">「專業主播」語速穩、停頓自然，較像電視快報。若沒聲音：確認未靜音、先按「試聽自然口吻」；iPhone 請用 Safari 並允許網站播放聲音。</p>
+      <p class="hint" id="ttsVoiceHint">「專業主播」語速穩、停頓自然，較像電視快報。若沒聲音：iPhone 請把側邊靜音鍵撥回響鈴、音量調高，用 Safari 開啟後先按「試聽自然口吻」。</p>
     </section>
 
     <section class="card">
@@ -1002,6 +1002,11 @@
     }
 
     function unlockAudioForPlayback() {
+      try {
+        if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (e) {}
       if (window.TtsVoices && TtsVoices.unlockSpeech) TtsVoices.unlockSpeech();
       if (window.TtsAzure && TtsAzure.unlockAudio) TtsAzure.unlockAudio();
     }
@@ -2122,10 +2127,13 @@
 
     async function playNewsFlow() {
       unlockAudioForPlayback();
-      stopAllTts();
       stopLiveStream();
       hideContinuePanel();
       $("btnSearchPlay").disabled = true;
+      // 必須在點擊當下立刻出聲，iPhone 才允許稍後播報；等抓完新聞再唸會無聲
+      onBroadcastStart();
+      speakText("正在整理今日新聞，請稍候。");
+      setSubtitle("正在整理今日新聞，請稍候。", "快報");
       try {
         await fetchNews();
         if (isLiveStreamMode()) {
@@ -2136,6 +2144,10 @@
           speakText(script);
           watchSpeakSubtitle(script);
         }
+      } catch (e) {
+        stopAllTts();
+        onBroadcastEnd();
+        throw e;
       } finally {
         $("btnSearchPlay").disabled = false;
       }
@@ -2269,7 +2281,7 @@
     fetchNews().catch(function () {});
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(function () {});
+      navigator.serviceWorker.register("./sw.js?v=26").catch(function () {});
     }
   })();
   </script>

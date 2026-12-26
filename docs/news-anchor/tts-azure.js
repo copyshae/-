@@ -138,6 +138,11 @@
 
   function unlockAudio() {
     try {
+      if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+        navigator.audioSession.type = "playback";
+      }
+    } catch (e) {}
+    try {
       if (!audioCtx || audioCtx.state === "closed") {
         audioCtx = new (global.AudioContext || global.webkitAudioContext)();
       }
