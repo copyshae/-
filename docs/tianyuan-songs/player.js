@@ -49,18 +49,21 @@
     );
   }
 
-  function mediaUrl(song, karaoke) {
+  function mediaFileId(song, karaoke) {
     if (!song) return "";
-    if (karaoke && song.karaokeId) {
-      const k = songs().find((s) => s.id === song.karaokeId);
-      if (k) return k.mediaUrl;
-    }
-    return song.mediaUrl;
+    if (karaoke && song.karaokeId) return song.karaokeId;
+    return song.id;
   }
 
-  function previewUrl(song, karaoke) {
+  function mediaUrl(song, karaoke) {
+    const id = mediaFileId(song, karaoke);
+    if (!id) return "";
+    return "./drive-media/" + id;
+  }
+
+  function previewUrl(song, karaoke, autoplay) {
     const id = karaoke && song.karaokeId ? song.karaokeId : song.id;
-    return "https://drive.google.com/file/d/" + id + "/preview";
+    return "https://drive.google.com/file/d/" + id + "/preview" + (autoplay ? "?autoplay=1&_=" + Date.now() : "");
   }
 
   const PRIORITY_ORDER = ["注入彩虹", "富有", "美麗天堂"];
@@ -211,12 +214,12 @@
     const video = $("video");
     const frame = $("driveFrame");
     if (video) {
-      video.hidden = true;
-      video.style.display = "none";
+      video.hidden = usingIframe;
+      video.style.display = usingIframe ? "none" : "block";
     }
     if (frame) {
-      frame.hidden = false;
-      frame.style.display = "block";
+      frame.hidden = !usingIframe;
+      frame.style.display = usingIframe ? "block" : "none";
     }
   }
 
@@ -240,14 +243,9 @@
       video.removeAttribute("src");
     }
     if (frame) {
-      const url = previewUrl(song, useKaraoke);
-      if (frame.src !== url) frame.src = url;
-      else {
-        frame.src = "about:blank";
-        setTimeout(() => { frame.src = url; }, 30);
-      }
+      frame.src = previewUrl(song, useKaraoke, !!play);
       showVideo();
-      setStatus(play ? "已載入「" + song.name + "」，請按播放器中的播放鍵" : "已載入「" + song.name + "」");
+      setStatus(play ? "正在播放「" + song.name + "」。若畫面變黑，請再按「播放」。" : "已載入「" + song.name + "」");
     }
     if (history.replaceState) {
       const u = new URL(location.href);
@@ -259,7 +257,12 @@
 
   function fallbackIframe() {
     if (!current) return;
-    playSongObj(current, true);
+    usingIframe = true;
+    const frame = $("driveFrame");
+    if (!frame) return;
+    frame.src = previewUrl(current, useKaraoke, true);
+    showVideo();
+    setStatus("正在播放「" + current.name + "」。若畫面變黑，請再按「播放」。");
   }
 
   function playById(idOrName, play) {
@@ -321,27 +324,32 @@
       return;
     }
     shell.classList.add("is-full");
-    const req = (frame && (frame.requestFullscreen || frame.webkitRequestFullscreen)) ||
-      shell.requestFullscreen ||
-      shell.webkitRequestFullscreen;
-    if (req) {
-      try {
-        const ret = req.call(frame && frame.requestFullscreen ? frame : shell);
-        if (ret && ret.catch) ret.catch(() => {});
-      } catch (_) {}
-    }
     syncFullscreenBtn();
-    setStatus("已放大全螢幕，再按一次可離開");
+    setStatus("已放大全螢幕，按「離開全螢幕」可返回");
   }
 
   function togglePlay() {
-    if (current) {
+    const video = $("video");
+    if (usingIframe || !video) {
+      if (current) playSongObj(current, true);
+      else if ($("songSelect") && $("songSelect").value) playById($("songSelect").value, true);
+      else setStatus("請先選擇歌曲");
+      return;
+    }
+    if (!current) {
+      if ($("songSelect") && $("songSelect").value) playById($("songSelect").value, true);
+      else if (queue[qIndex]) playSongObj(queue[qIndex].song, true);
+      else setStatus("請先選擇歌曲");
+      return;
+    }
+    if (!video.getAttribute("src")) {
       playSongObj(current, true);
       return;
     }
-    if ($("songSelect") && $("songSelect").value) playById($("songSelect").value, true);
-    else if (queue[qIndex]) playSongObj(queue[qIndex].song, true);
-    else setStatus("請先選擇歌曲");
+    if (video.paused) {
+      const p = video.play();
+      if (p && p.catch) p.catch(() => setStatus("請再按一次「播放」"));
+    } else video.pause();
   }
 
   function bindVideo() {
@@ -355,11 +363,13 @@
     });
     video.addEventListener("ended", () => {
       if ($("btnPlay")) $("btnPlay").textContent = "▶ 播放";
-      if (autoPlay && qIndex < queue.length - 1) jumpTo(qIndex + 1, true);
-      else if (autoPlay) {
-        autoPlay = false;
-        setStatus("全部播放完畢");
+      if (autoPlay && qIndex < queue.length - 1) {
+        jumpTo(qIndex + 1, true);
+        return;
       }
+      autoPlay = false;
+      try { video.currentTime = 0; } catch (_) {}
+      setStatus(qIndex >= queue.length - 1 ? "全部播放完畢" : "本首播放完畢");
     });
     video.addEventListener("error", () => fallbackIframe());
     video.addEventListener("timeupdate", () => {
@@ -474,9 +484,22 @@
     }
     if ($("btnRefresh")) $("btnRefresh").addEventListener("click", () => loadCatalog());
     if ($("btnFullscreen")) $("btnFullscreen").addEventListener("click", toggleFullscreen);
+    if ($("btnExitFull")) $("btnExitFull").addEventListener("click", toggleFullscreen);
 
-    document.addEventListener("fullscreenchange", syncFullscreenBtn);
-    document.addEventListener("webkitfullscreenchange", syncFullscreenBtn);
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        const shell = playerShell();
+        if (shell) shell.classList.remove("is-full");
+      }
+      syncFullscreenBtn();
+    });
+    document.addEventListener("webkitfullscreenchange", () => {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        const shell = playerShell();
+        if (shell) shell.classList.remove("is-full");
+      }
+      syncFullscreenBtn();
+    });
 
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
@@ -499,8 +522,10 @@
     find: findSong,
     play: (idOrName) => playById(idOrName, true),
     pause: () => {
+      const video = $("video");
+      if (video && !usingIframe) video.pause();
       const frame = $("driveFrame");
-      if (frame) frame.src = "about:blank";
+      if (frame && usingIframe) frame.src = "about:blank";
       setStatus("已停止播放");
     },
     next: () => jumpTo(qIndex + 1, true),
