@@ -56,7 +56,11 @@
     .song-item .t { display: block; font-weight: 700; }
     .song-item .m { display: block; margin-top: .12rem; font-size: .75rem; color: var(--muted); }
     .stage { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: .85rem; }
-    .player-shell { flex: 1; min-height: 18rem; background: #111; border-radius: .4rem; overflow: hidden; position: relative; }
+    .player-shell { flex: 1; min-height: 22rem; background: #111; border-radius: .4rem; overflow: hidden; position: relative; }
+    .player-shell.is-full {
+      position: fixed; inset: 0; z-index: 9999; margin: 0; border-radius: 0;
+      width: 100vw; height: 100vh; background: #000;
+    }
     #video { display: none !important; }
     #driveFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
     [hidden] { display: none !important; }
@@ -104,7 +108,7 @@
     <section class="stage">
       <div class="player-shell">
         <video id="video" playsinline controls preload="metadata" hidden></video>
-        <iframe id="driveFrame" title="天圓文化歌曲預覽" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <iframe id="driveFrame" title="天圓文化歌曲預覽" allow="autoplay; encrypted-media; fullscreen" allowfullscreen webkitallowfullscreen></iframe>
       </div>
       <div class="now">
         <h2 id="nowTitle">準備播放</h2>
@@ -115,6 +119,7 @@
         <button type="button" id="btnPrev" disabled>◀ 上一首</button>
         <button type="button" id="btnPlay" class="primary">▶ 播放</button>
         <button type="button" id="btnNext">下一首 ▶</button>
+        <button type="button" id="btnFullscreen" class="primary">⛶ 全螢幕</button>
         <button type="button" id="btnKaraoke">🎵 伴唱</button>
         <button type="button" id="btnRestart">從頭播放</button>
         <button type="button" id="btnRefresh">更新曲庫</button>

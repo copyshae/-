@@ -284,6 +284,56 @@
     playSongObj(queue[qIndex].song, play !== false);
   }
 
+  function playerShell() {
+    return document.querySelector(".player-shell") || document.querySelector(".player");
+  }
+
+  function isFullscreen() {
+    const shell = playerShell();
+    return !!(
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      (shell && shell.classList.contains("is-full"))
+    );
+  }
+
+  function syncFullscreenBtn() {
+    const btn = $("btnFullscreen");
+    if (!btn) return;
+    btn.textContent = isFullscreen() ? "⛶ 離開全螢幕" : "⛶ 全螢幕";
+  }
+
+  function toggleFullscreen() {
+    const shell = playerShell();
+    const frame = $("driveFrame");
+    if (!shell) return;
+    if (isFullscreen()) {
+      shell.classList.remove("is-full");
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit && (document.fullscreenElement || document.webkitFullscreenElement)) {
+        try { exit.call(document); } catch (_) {}
+      }
+      syncFullscreenBtn();
+      return;
+    }
+    if (!current) {
+      setStatus("請先選擇歌曲");
+      return;
+    }
+    shell.classList.add("is-full");
+    const req = (frame && (frame.requestFullscreen || frame.webkitRequestFullscreen)) ||
+      shell.requestFullscreen ||
+      shell.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const ret = req.call(frame && frame.requestFullscreen ? frame : shell);
+        if (ret && ret.catch) ret.catch(() => {});
+      } catch (_) {}
+    }
+    syncFullscreenBtn();
+    setStatus("已放大全螢幕，再按一次可離開");
+  }
+
   function togglePlay() {
     if (current) {
       playSongObj(current, true);
@@ -423,6 +473,10 @@
       });
     }
     if ($("btnRefresh")) $("btnRefresh").addEventListener("click", () => loadCatalog());
+    if ($("btnFullscreen")) $("btnFullscreen").addEventListener("click", toggleFullscreen);
+
+    document.addEventListener("fullscreenchange", syncFullscreenBtn);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenBtn);
 
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
