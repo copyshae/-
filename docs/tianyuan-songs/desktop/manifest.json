@@ -1,0 +1,20 @@
+{
+  "id": "/-/tianyuan-songs/desktop/",
+  "name": "天圓文化歌曲｜電腦視窗版",
+  "short_name": "天圓文化歌曲",
+  "description": "天圓文化歌曲電腦視窗版：筆電與桌機可用滑鼠、鍵盤點選播放。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8ee",
+  "theme_color": "#8c3e12",
+  "lang": "zh-Hant",
+  "categories": ["music", "education"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "../icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
