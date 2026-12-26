@@ -32,8 +32,7 @@
       position: fixed; inset: 0; z-index: 9999; margin: 0; border-radius: 0;
       width: 100vw; height: 100vh; aspect-ratio: auto; background: #000;
     }
-    #video { display: none !important; }
-    #driveFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
+    #video, #driveFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; object-fit: contain; }
     .exit-full {
       display: none; position: absolute; top: .6rem; right: .6rem; z-index: 3;
       background: rgba(0,0,0,.65); color: #fff; border: 0; border-radius: .35rem;
@@ -62,8 +61,8 @@
     <select id="songSelect" aria-label="歌曲選單"><option value="">— 載入中 —</option></select>
     <button type="button" id="btnPlay" class="primary">▶ 播放</button>
     <div class="player">
-      <video id="video" playsinline controls preload="metadata" hidden></video>
-      <iframe id="driveFrame" title="天圓文化歌曲預覽" allow="autoplay; encrypted-media; fullscreen" allowfullscreen webkitallowfullscreen></iframe>
+      <video id="video" playsinline controls preload="metadata"></video>
+      <iframe id="driveFrame" title="天圓文化歌曲預覽" hidden allow="autoplay; encrypted-media; fullscreen" allowfullscreen webkitallowfullscreen></iframe>
       <button type="button" class="exit-full" id="btnExitFull">離開全螢幕</button>
     </div>
     <button type="button" id="btnFullscreen" class="primary" style="margin-top:.45rem;">⛶ 全螢幕</button>
