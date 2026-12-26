@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=天圓文化歌曲
+Comment=天圓文化歌曲電腦視窗版
+Exec=xdg-open https://copyshae.github.io/-/tianyuan-songs/desktop/
+Icon=web-browser
+Terminal=false
+Categories=AudioVideo;Player;
+StartupNotify=true
