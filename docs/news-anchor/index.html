@@ -408,10 +408,24 @@
           <input id="newsCount" type="number" min="1" max="10" value="5" />
         </div>
       </div>
+      <div class="row2">
+        <div>
+          <label for="rewriteMode">播報稿改寫</label>
+          <select id="rewriteMode">
+            <option value="news" selected>專業快報</option>
+            <option value="plain">口語好懂</option>
+            <option value="slow">長輩慢讀</option>
+          </select>
+        </div>
+        <div>
+          <p class="hint" style="margin-top:1.55rem">口語好懂會縮短句子；長輩慢讀會再放慢、方便停頓。</p>
+        </div>
+      </div>
       <div class="actions">
         <button type="button" class="primary" id="btnSearchPlay">▶ 開始播報／直播</button>
         <button type="button" class="primary" id="btnFetch">更新新聞</button>
         <button type="button" class="accent" id="btnScript">產生播報稿</button>
+        <button type="button" id="btnRewrite">改寫目前播報稿</button>
       </div>
       <div class="status" id="fetchStatus"></div>
       <ul class="news-list" id="newsList"></ul>
@@ -448,6 +462,7 @@
             <option value="pro" selected>專業主播（建議）</option>
             <option value="warm">自然親切</option>
             <option value="formal">正式快報</option>
+            <option value="slow">長輩慢讀</option>
           </select>
         </div>
         <div>
@@ -458,7 +473,15 @@
       <label for="ttsVoice">語音</label>
       <select id="ttsVoice"></select>
       <div class="actions"><button type="button" id="ttsPreview">試聽自然口吻</button></div>
-      <p class="hint" id="ttsVoiceHint">「專業主播」語速穩、停頓自然，較像電視快報。若沒聲音：確認未靜音、先按「試聽自然口吻」；iPhone 請用 Safari 並允許網站播放聲音。</p>
+      <label for="geminiVoice">Gemini 朗讀聲（需金鑰）</label>
+      <select id="geminiVoice"></select>
+      <label for="azureVoice">Azure 台灣語音（需金鑰）</label>
+      <select id="azureVoice">
+        <option value="zh-TW-HsiaoChenNeural">曉臻｜女聲・新聞</option>
+        <option value="zh-TW-HsiaoYuNeural">曉雨｜女聲・清晰</option>
+        <option value="zh-TW-YunJheNeural">雲哲｜男聲・新聞</option>
+      </select>
+      <p class="hint" id="ttsVoiceHint">有 Gemini 金鑰時，建議改用「Gemini 朗讀聲」，台灣口音較自然。若沒聲音：確認未靜音、先按「試聽自然口吻」；iPhone 請用 Safari 並允許網站播放聲音。</p>
     </section>
 
     <section class="card">
@@ -474,6 +497,7 @@
           <label for="ttsEngine">語音引擎</label>
           <select id="ttsEngine">
             <option value="system">系統語音（免費）</option>
+            <option value="gemini">Gemini 朗讀聲（較自然）</option>
             <option value="azure">Azure Speech（viseme 對嘴）</option>
           </select>
         </div>
@@ -490,7 +514,7 @@
           <button type="button" id="btnClearAzure">清除</button>
         </div>
       </div>
-      <p class="hint">畫面固定為<strong>影片播報</strong>（完整肖像、不切半）。Azure 金鑰選填，可加强語音自然度。</p>
+      <p class="hint">畫面固定為<strong>影片播報</strong>（完整肖像、不切半）。Gemini 朗讀聲與 Azure 金鑰皆選填；Gemini 金鑰可同時用來改寫播報稿與朗讀。</p>
     </section>
 
     <section class="card">
@@ -501,7 +525,7 @@
         <button type="button" id="btnSaveKey">儲存金鑰</button>
         <button type="button" id="btnClearKey">清除</button>
       </div>
-      <p class="hint">未填金鑰時，會用內建模板組稿。金鑰只存本機，不會上傳 GitHub。</p>
+      <p class="hint">未填金鑰時，會用內建模板組稿。填了金鑰後，可改寫播報稿，也可改用 Gemini 朗讀聲。金鑰只存本機，不會上傳 GitHub。</p>
     </section>
 
     <footer>
@@ -513,6 +537,7 @@
 
   <script src="tts-voices.js"></script>
   <script src="tts-azure.js"></script>
+  <script src="tts-gemini.js"></script>
   <script>
   (function () {
     "use strict";
@@ -524,6 +549,8 @@
     var KEY_TTS_STYLE = "news-anchor-tts-style-v1";
     var KEY_VISUAL_MODE = "news-anchor-visual-mode-v1";
     var KEY_TTS_ENGINE = "news-anchor-tts-engine-v1";
+    var KEY_REWRITE_MODE = "news-anchor-rewrite-mode-v1";
+    var KEY_AZURE_VOICE = "news-anchor-azure-voice-v1";
     var GEMINI_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-latest"];
 
     var LIVE_TRANSITIONS = [
@@ -951,10 +978,73 @@
 
     function getAnchor() { return ANCHORS[state.anchorId] || ANCHORS.yating; }
 
+    function loadRewriteMode() {
+      try {
+        var v = localStorage.getItem(KEY_REWRITE_MODE);
+        if (v === "news" || v === "plain" || v === "slow") return v;
+      } catch (e) {}
+      return "news";
+    }
+
+    function saveRewriteMode() {
+      var el = $("rewriteMode");
+      if (!el) return;
+      try { localStorage.setItem(KEY_REWRITE_MODE, el.value); } catch (e) {}
+    }
+
+    function getRewriteMode() {
+      var el = $("rewriteMode");
+      return el ? el.value : loadRewriteMode();
+    }
+
+    function loadAzureVoice() {
+      try { return localStorage.getItem(KEY_AZURE_VOICE) || ""; } catch (e) { return ""; }
+    }
+
+    function saveAzureVoice() {
+      var el = $("azureVoice");
+      if (!el) return;
+      try { localStorage.setItem(KEY_AZURE_VOICE, el.value); } catch (e) {}
+      if (window.TtsAzure) {
+        var pref = TtsAzure.loadPref();
+        if (el.value.indexOf("YunJhe") >= 0) pref.voiceM = el.value;
+        else pref.voiceF = el.value;
+        TtsAzure.savePref(pref);
+      }
+    }
+
+    function fillGeminiVoices() {
+      var el = $("geminiVoice");
+      var gEl = $("ttsGender");
+      if (!el || !window.TtsGemini) return;
+      var gender = gEl ? gEl.value : "F";
+      var pref = TtsGemini.loadVoicePref();
+      var list = TtsGemini.listVoices(gender);
+      el.innerHTML = "";
+      list.forEach(function (v) {
+        var opt = document.createElement("option");
+        opt.value = v.id;
+        opt.textContent = v.label;
+        el.appendChild(opt);
+      });
+      el.value = gender === "M" ? pref.M : pref.F;
+      if (!el.value && list[0]) el.value = list[0].id;
+    }
+
+    function saveGeminiVoice() {
+      var el = $("geminiVoice");
+      var gEl = $("ttsGender");
+      if (!el || !window.TtsGemini) return;
+      var pref = TtsGemini.loadVoicePref();
+      if ((gEl && gEl.value) === "M") pref.M = el.value;
+      else pref.F = el.value;
+      TtsGemini.saveVoicePref(pref);
+    }
+
     function loadTtsStyle() {
       try {
         var v = localStorage.getItem(KEY_TTS_STYLE);
-        if (v === "formal" || v === "warm" || v === "pro") return v;
+        if (v === "formal" || v === "warm" || v === "pro" || v === "slow") return v;
       } catch (e) {}
       return "pro";
     }
@@ -980,7 +1070,7 @@
     function loadTtsEngine() {
       try {
         var v = localStorage.getItem(KEY_TTS_ENGINE);
-        if (v === "system" || v === "azure") return v;
+        if (v === "system" || v === "azure" || v === "gemini") return v;
       } catch (e) {}
       return "system";
     }
@@ -999,11 +1089,16 @@
         el.value = "system";
         saveTtsEngine();
       }
+      if (el.value === "gemini" && window.TtsGemini && !TtsGemini.hasKey()) {
+        el.value = "system";
+        saveTtsEngine();
+      }
     }
 
     function unlockAudioForPlayback() {
       if (window.TtsVoices && TtsVoices.unlockSpeech) TtsVoices.unlockSpeech();
       if (window.TtsAzure && TtsAzure.unlockAudio) TtsAzure.unlockAudio();
+      if (window.TtsGemini && TtsGemini.unlockAudio) TtsGemini.unlockAudio();
     }
 
     function showTtsError(msg) {
@@ -1020,7 +1115,14 @@
       return mode === "azure" && window.TtsAzure && TtsAzure.hasKey();
     }
 
+    function useGeminiTts() {
+      var el = $("ttsEngine");
+      var mode = el ? el.value : loadTtsEngine();
+      return mode === "gemini" && window.TtsGemini && TtsGemini.hasKey();
+    }
+
     function getActiveTts() {
+      if (useGeminiTts()) return window.TtsGemini;
       if (useAzureTts()) return window.TtsAzure;
       return window.TtsVoices;
     }
@@ -1028,6 +1130,7 @@
     function stopAllTts() {
       if (window.TtsVoices) TtsVoices.stopSpeakQueue();
       if (window.TtsAzure) TtsAzure.stopSpeakQueue();
+      if (window.TtsGemini) TtsGemini.stopSpeakQueue();
     }
 
     function isTtsSpeaking() {
@@ -1040,6 +1143,7 @@
       var mode = el ? el.value : loadTtsStyle();
       if (mode === "pro") return { rate: 0.84, pitch: 1.02, maxLen: 88 };
       if (mode === "warm") return { rate: 0.87, pitch: 1.03, maxLen: 85 };
+      if (mode === "slow") return { rate: 0.76, pitch: 1.0, maxLen: 64 };
       return { rate: 0.95, pitch: 1, maxLen: 120 };
     }
 
@@ -1054,11 +1158,43 @@
     }
 
     function naturalNewsLine(it, index, total) {
+      var mode = getRewriteMode();
       var lead = LIVE_TRANSITIONS[index % LIVE_TRANSITIONS.length];
       if (index === 0) lead = "首先帶您關心，";
       else if (index === total - 1 && total > 1) lead = "最後這一則，";
       var src = it.source ? "，據" + it.source + "報導" : "";
+      var body = getArticleSummary(it);
+      if (mode === "slow") {
+        var shortBody = body ? speechClip(body, 72) : speechClip(plainDescriptionText(it.description || ""), 72);
+        return lead + it.title + "。" + (shortBody ? shortBody + "。" : "") + (it.source ? "這是" + it.source + "的消息。" : "");
+      }
+      if (mode === "plain") {
+        var plainBody = body ? speechClip(body, 140) : "";
+        var related = getRelatedTitles(it);
+        var extra = plainBody || (related[0] ? "相關消息是，" + related[0] + "。" : "");
+        return lead + "這則重點是，" + it.title + "。" + extra + (src ? src.replace(/^，/, "") + "。" : "");
+      }
       return lead + it.title + src + buildNewsContext(it) + "。";
+    }
+
+    function localRewriteScript(text) {
+      var mode = getRewriteMode();
+      var t = String(text || "").replace(/\s+/g, " ").trim();
+      if (!t) return "";
+      t = t.replace(/第\s*[0-9一二三四五六七八九十]+\s*則[，,：:]/g, "");
+      var parts = t.split(/(?<=[。！？!?])/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (mode === "slow") {
+        parts = parts.map(function (s) {
+          if (s.length <= 36) return s;
+          return s.replace(/([，,])/g, "$1 ");
+        });
+      }
+      if (mode === "plain") {
+        parts = parts.map(function (s) {
+          return s.replace(/據(.+?)報導/g, "$1指出");
+        });
+      }
+      return parts.join(mode === "slow" ? "\n" : "");
     }
 
     function normalizeNewsTitle(t) {
@@ -1914,12 +2050,19 @@
         var ctx = body ? "\n   原文摘要：" + body : (related.length ? "\n   相關報導：" + related.slice(0, 3).join("；") : "");
         return (i + 1) + ". " + it.title + (it.source ? "（" + it.source + "）" : "") + ctx;
       }).join("\n");
+      var mode = getRewriteMode();
+      var modeHint = mode === "slow"
+        ? "請改寫成長輩也聽得懂的慢讀稿：一句只講一件事，每句不超過 28 字，多用句號方便停頓；"
+        : (mode === "plain"
+          ? "請改寫成口語好懂的說明稿：少用書面語，專有名詞後面補一句白話；"
+          : "請改寫成專業電視快報稿：穩重親切，句子長短交替；");
       var prompt = "你是電視新聞主播「" + anchor.name + "」（" + anchor.tag + "）。"
-        + "請把以下 Google 新聞" + catLabel + "整理成一段繁體中文播報稿。"
-        + "要求：專業穩重又親切，讓觀眾想持續收聽；句子長短交替；"
+        + "請把以下 Google 新聞" + catLabel + "改寫成一段適合朗讀的繁體中文播報稿。"
+        + modeHint
         + "每則必須依「原文摘要」口語播報內容，禁止只念標題；若只有相關報導則口語改寫；不可編造未提供的細節；"
         + "開場要有吸引力、用「首先」「接著」「另外」「最後」等口語連接，不要機械式「第1則、第2則」；"
-        + "結尾可留懸念或提示還有其他分類可關心。約 450～750 字。\n\n" + bullet;
+        + "不要使用簡體字；結尾可提示還有其他分類可關心。約 "
+        + (mode === "slow" ? "380～620" : "450～750") + " 字。\n\n" + bullet;
       var body = {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: { temperature: 0.7, maxOutputTokens: 1024 }
@@ -1931,7 +2074,7 @@
           var url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
           var res = await fetch(url, {
             method: "POST",
-            headers: { "Content-Type": "application/json", "x-goog-api-key": (typeof apiKey !== "undefined" ? apiKey : (typeof key !== "undefined" ? key : "")) },
+            headers: { "Content-Type": "application/json", "x-goog-api-key": key },
             body: JSON.stringify(body)
           });
           if (!res.ok) {
@@ -1942,7 +2085,7 @@
           var text = data.candidates && data.candidates[0] && data.candidates[0].content
             && data.candidates[0].content.parts && data.candidates[0].content.parts[0]
             && data.candidates[0].content.parts[0].text;
-          if (text) return text.trim();
+          if (text) return localRewriteScript(text.trim()) || text.trim();
         } catch (e) { lastErr = e; }
       }
       throw lastErr || new Error("Gemini 無回應");
@@ -1968,13 +2111,78 @@
         }
       }
       if (!script) {
-        script = buildTemplateScript(items, anchor);
+        script = localRewriteScript(buildTemplateScript(items, anchor)) || buildTemplateScript(items, anchor);
         if (!getGeminiKey()) status.textContent = "已用內建模板產生播報稿（可填 Gemini 金鑰升級）";
       }
       status.className = "status";
       $("scriptText").value = script;
       setSubtitle(script.split(/[\n。！？]/)[0].slice(0, 80));
       return script;
+    }
+
+    async function rewriteCurrentScript() {
+      var current = $("scriptText").value.trim();
+      var status = $("fetchStatus");
+      if (!current) {
+        return generateScript();
+      }
+      status.textContent = "正在改寫播報稿…";
+      status.className = "status warn";
+      var rewritten = "";
+      if (getGeminiKey()) {
+        try {
+          rewritten = await geminiRewriteExisting(current);
+          status.textContent = "已用 Gemini 改寫播報稿";
+        } catch (e) {
+          status.textContent = "Gemini 改寫失敗，改用本機改寫（" + e.message + "）";
+          status.className = "status warn";
+        }
+      }
+      if (!rewritten) {
+        rewritten = localRewriteScript(current);
+        if (!getGeminiKey()) status.textContent = "已用本機規則改寫播報稿（可填 Gemini 金鑰升級）";
+      }
+      status.className = "status";
+      $("scriptText").value = rewritten;
+      setSubtitle(rewritten.split(/[\n。！？]/)[0].slice(0, 80));
+      return rewritten;
+    }
+
+    async function geminiRewriteExisting(text) {
+      var key = getGeminiKey();
+      if (!key) return null;
+      var mode = getRewriteMode();
+      var modeHint = mode === "slow"
+        ? "改寫成長輩慢讀稿，一句一件事，每句不超過 28 字。"
+        : (mode === "plain" ? "改寫成口語好懂的說明稿，專有名詞補一句白話。" : "改寫成專業電視快報朗讀稿。");
+      var prompt = "請把下面新聞播報稿" + modeHint
+        + "必須保留原意，不可新增未出現的事實。只用繁體中文。直接輸出改寫後全文，不要加說明。\n\n" + text;
+      var body = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.5, maxOutputTokens: 1024 }
+      };
+      var lastErr = null;
+      for (var i = 0; i < GEMINI_MODELS.length; i++) {
+        var model = GEMINI_MODELS[i];
+        try {
+          var url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
+          var res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) {
+            lastErr = new Error(model + "：" + res.status);
+            continue;
+          }
+          var data = await res.json();
+          var out = data.candidates && data.candidates[0] && data.candidates[0].content
+            && data.candidates[0].content.parts && data.candidates[0].content.parts[0]
+            && data.candidates[0].content.parts[0].text;
+          if (out) return localRewriteScript(out.trim()) || out.trim();
+        } catch (e) { lastErr = e; }
+      }
+      throw lastErr || new Error("Gemini 無回應");
     }
 
     /* ===== 語音播報 ===== */
@@ -1993,6 +2201,19 @@
       if (extraOpts && extraOpts.forceSystem) {
         if (!window.TtsVoices) return false;
         return TtsVoices.speakQueued(text, opts);
+      }
+
+      opts.styleMode = ($("ttsStyle") && $("ttsStyle").value) || "pro";
+      if ($("geminiVoice")) opts.geminiVoice = $("geminiVoice").value;
+      if ($("azureVoice")) opts.azureVoice = $("azureVoice").value;
+
+      if (useGeminiTts() && window.TtsGemini) {
+        return TtsGemini.speakQueued(text, opts);
+      }
+      if ($("ttsEngine") && $("ttsEngine").value === "gemini" && window.TtsGemini && !TtsGemini.hasKey()) {
+        showTtsError("已選 Gemini 朗讀聲但未填金鑰，已改回系統語音；或請先儲存 Gemini 金鑰。");
+        $("ttsEngine").value = "system";
+        saveTtsEngine();
       }
 
       if (useAzureTts() && window.TtsAzure) {
@@ -2076,7 +2297,7 @@
         }
       });
       TtsVoices.onSpeakStatus(function (ev) {
-        if (useAzureTts()) return;
+        if (useAzureTts() || useGeminiTts()) return;
         if (ev && ev.reason === "progress") {
           state.mouthTarget = 0.55 + Math.random() * 0.35;
           state.mouthNextAt = performance.now() + 70;
@@ -2101,6 +2322,23 @@
             }
           } else if (ev.reason === "stop" || ev.reason === "done") {
             state.visemeDrive = false;
+            state.mouthTarget = 0;
+          }
+        });
+      }
+      if (window.TtsGemini) {
+        TtsGemini.onSpeakStatus(function (ev) {
+          if (!useGeminiTts()) return;
+          if (ev.reason === "fatal") {
+            showTtsError("Gemini 朗讀失敗（" + (ev.message || "未知錯誤") + "），已改回系統語音。");
+            $("ttsEngine").value = "system";
+            saveTtsEngine();
+            return;
+          }
+          if (ev.reason === "amplitude") {
+            state.mouthTarget = 0.08 + ev.level * 0.62;
+            state.mouthNextAt = performance.now() + 100;
+          } else if (ev.reason === "stop" || ev.reason === "done") {
             state.mouthTarget = 0;
           }
         });
@@ -2179,6 +2417,39 @@
       generateScript().catch(showFetchError);
     });
 
+    $("btnRewrite").addEventListener("click", function () {
+      rewriteCurrentScript().catch(showFetchError);
+    });
+
+    if ($("rewriteMode")) {
+      $("rewriteMode").value = loadRewriteMode();
+      $("rewriteMode").addEventListener("change", function () {
+        saveRewriteMode();
+        if ($("rewriteMode").value === "slow" && $("ttsStyle")) {
+          $("ttsStyle").value = "slow";
+          saveTtsStyle();
+        }
+      });
+    }
+    if ($("geminiVoice")) {
+      fillGeminiVoices();
+      $("geminiVoice").addEventListener("change", saveGeminiVoice);
+    }
+    if ($("azureVoice")) {
+      var savedAzure = loadAzureVoice();
+      if (savedAzure) $("azureVoice").value = savedAzure;
+      $("azureVoice").addEventListener("change", saveAzureVoice);
+    }
+    if ($("ttsGender")) {
+      $("ttsGender").addEventListener("change", function () {
+        fillGeminiVoices();
+        if ($("azureVoice")) {
+          $("azureVoice").value = $("ttsGender").value === "M" ? "zh-TW-YunJheNeural" : "zh-TW-HsiaoChenNeural";
+          saveAzureVoice();
+        }
+      });
+    }
+
     $("btnPlay").addEventListener("click", function () {
       unlockAudioForPlayback();
       var text = $("scriptText").value.trim();
@@ -2227,8 +2498,9 @@
       if (!v || v === "••••••••") return;
       try { localStorage.setItem(KEY_GEMINI, v); } catch (e) {}
       $("geminiKey").value = "••••••••";
-      $("fetchStatus").textContent = "Gemini 金鑰已儲存（本機）";
+      $("fetchStatus").textContent = "Gemini 金鑰已儲存（本機）。可改寫播報稿，也可改用語音引擎的 Gemini 朗讀聲。";
       $("fetchStatus").className = "status";
+      fillGeminiVoices();
     });
     $("btnClearKey").addEventListener("click", function () {
       try { localStorage.removeItem(KEY_GEMINI); } catch (e) {}
