@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:26:45Z",
+  "updatedAt": "2026-12-28T15:44:03Z",
   "artist": "太陽盛德導師",
   "songs": [
     {
@@ -31,14 +31,6 @@
       "performerLabel": "太陽盛德導師"
     },
     {
-      "id": "O97LcM9I_CU",
-      "name": "一家團圓",
-      "repeat": 1,
-      "title": "太陽盛德導師【媽媽的話】Official Music Video-電視劇-三立台灣台《一家團圓》片尾曲",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師"
-    },
-    {
       "id": "FB3wwhgviZQ",
       "name": "一心向前飛",
       "repeat": 1,
@@ -47,18 +39,10 @@
       "performerLabel": "太陽盛德導師"
     },
     {
-      "id": "aLr1WSx8dAs",
+      "id": "phGRkDxdCOE",
       "name": "三世因果知多少",
       "repeat": 1,
-      "title": "〈三世因果知多少〉太陽盛德導師演唱版",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師"
-    },
-    {
-      "id": "0XtXMjGtFcE",
-      "name": "偶然",
-      "repeat": 1,
-      "title": "〈偶然〉太陽盛德導師演唱版",
+      "title": "〈三世因果知多少〉太陽盛德導師演唱・原創正能量歌曲｜明因識果、行善積福 (官方 MV)",
       "performer": "master",
       "performerLabel": "太陽盛德導師"
     },
@@ -75,22 +59,6 @@
       "name": "具足",
       "repeat": 1,
       "title": "太陽盛德導師作品〈具足〉｜花團錦簇人間無限追逐是否具足？到底誰做主就能算數，不要再受苦！",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師"
-    },
-    {
-      "id": "NOAz1ZbULDg",
-      "name": "再試一下",
-      "repeat": 1,
-      "title": "〈再試一下〉太陽盛德導師演唱・原創正能量歌曲｜永不放棄、勇敢再試一下 (官方 MV)",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師"
-    },
-    {
-      "id": "ZOgXdfFWtMw",
-      "name": "勇追太陽",
-      "repeat": 1,
-      "title": "〈勇追太陽〉太陽盛德導師演唱・原創正能量歌曲｜把握當下、勇敢追夢 (官方 MV)",
       "performer": "master",
       "performerLabel": "太陽盛德導師"
     },
@@ -139,14 +107,6 @@
       "name": "天地碼頭",
       "repeat": 1,
       "title": "〈天地碼頭〉太陽盛德導師演唱・原創正能量歌曲｜看透起伏、順天無懼 (官方 MV)",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師"
-    },
-    {
-      "id": "4dKdP7VUSpM",
-      "name": "天眷",
-      "repeat": 1,
-      "title": "〈天眷〉太陽盛德導師演唱版",
       "performer": "master",
       "performerLabel": "太陽盛德導師"
     },
@@ -231,22 +191,6 @@
       "performerLabel": "太陽盛德導師"
     },
     {
-      "id": "hWQB9kSmOL8",
-      "name": "悟紅塵",
-      "repeat": 1,
-      "title": "〈悟紅塵〉太陽盛德導師演唱版*",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師"
-    },
-    {
-      "id": "aN0kPNZ3g3U",
-      "name": "愛的呼吸",
-      "repeat": 1,
-      "title": "〈愛的呼吸〉太陽盛德導師演唱版",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師"
-    },
-    {
       "id": "JD13GZJMnhE",
       "name": "愛的祈禱",
       "repeat": 1,
@@ -271,22 +215,6 @@
       "performerLabel": "太陽盛德導師"
     },
     {
-      "id": "GbVjRCsU3aE",
-      "name": "感恩星空",
-      "repeat": 1,
-      "title": "〈感恩星空〉太陽盛德導師演唱・原創正能量歌曲｜仰望星空、感恩天地與共 (官方 MV)",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師"
-    },
-    {
-      "id": "ZeLq8hu99Yw",
-      "name": "感恩星空詞曲:演唱:",
-      "repeat": 1,
-      "title": "感恩星空   詞曲 : 太陽盛德導師  演唱: 楊莉君  摄影 ：张升荣",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師"
-    },
-    {
       "id": "B_cNVzJCGQQ",
       "name": "我們的路",
       "repeat": 1,
@@ -295,10 +223,10 @@
       "performerLabel": "太陽盛德導師"
     },
     {
-      "id": "QWLnD2wJZmo",
-      "name": "我的太陽",
+      "id": "Df7_JMMoNMU",
+      "name": "擁抱太陽",
       "repeat": 1,
-      "title": "〈我的太陽〉太陽盛德導師演唱・原創正能量歌曲｜因愛重生、綻放光明力量 (官方 MV)",
+      "title": "〈擁抱太陽〉太陽盛德導師演唱版",
       "performer": "master",
       "performerLabel": "太陽盛德導師"
     },
@@ -327,14 +255,6 @@
       "performerLabel": "太陽盛德導師"
     },
     {
-      "id": "hDaZXOYOzXk",
-      "name": "永不匱乏的愛",
-      "repeat": 1,
-      "title": "〈永不匱乏的愛〉太陽盛德導師演唱版",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師"
-    },
-    {
       "id": "9s0aZvLyv94",
       "name": "泯恩仇",
       "repeat": 1,
@@ -351,6 +271,14 @@
       "performerLabel": "太陽盛德導師"
     },
     {
+      "id": "fpapYaCo5iM",
+      "name": "登天",
+      "repeat": 1,
+      "title": "〈登天〉太陽盛德導師演唱版",
+      "performer": "master",
+      "performerLabel": "太陽盛德導師"
+    },
+    {
       "id": "huqW5CpUbQQ",
       "name": "盛年不重來",
       "repeat": 1,
@@ -359,18 +287,34 @@
       "performerLabel": "太陽盛德導師"
     },
     {
-      "id": "W0ZERCNwvZI",
-      "name": "等你",
+      "id": "NQc7ZMv7ZkA",
+      "name": "知不知道",
       "repeat": 1,
-      "title": "〈等你〉太陽盛德導師演唱・原創正能量歌曲｜跨越時空的溫柔守候 (Official AI Music Video)",
+      "title": "〈知不知道〉太陽盛德導師演唱・原創正能量歌曲｜了悟生命、感恩天地的好 (官方 MV)",
       "performer": "master",
       "performerLabel": "太陽盛德導師"
     },
     {
-      "id": "Mc30xOCSPA4",
-      "name": "美麗天堂",
+      "id": "3I14aZNto64",
+      "name": "知秋",
       "repeat": 1,
-      "title": "〈美麗天堂〉太陽盛德導師演唱版",
+      "title": "〈知秋〉太陽盛德導師演唱版",
+      "performer": "master",
+      "performerLabel": "太陽盛德導師"
+    },
+    {
+      "id": "8Un3qMWdzQo",
+      "name": "等你",
+      "repeat": 1,
+      "title": "〈等你〉太陽盛德導師演唱版",
+      "performer": "master",
+      "performerLabel": "太陽盛德導師"
+    },
+    {
+      "id": "5RiSH_9bG5g",
+      "name": "總是要向前",
+      "repeat": 1,
+      "title": "〈總是要向前〉太陽盛德導師演唱・原創正能量歌曲｜奮力向前、活出精彩人生 (官方 MV)",
       "performer": "master",
       "performerLabel": "太陽盛德導師"
     },
@@ -379,14 +323,6 @@
       "name": "聚散",
       "repeat": 1,
       "title": "太陽盛德導師作品〈聚散〉｜人生的課題聚散，莫再總呢喃要順心坎！將幸福填滿、好聚好散",
-      "performer": "master",
-      "performerLabel": "太陽盛德導師"
-    },
-    {
-      "id": "f2zUT7kRHa0",
-      "name": "花火年華",
-      "repeat": 1,
-      "title": "太陽盛德導師作品〈花火年華〉｜真正的巔峰，是找回生命本源的真理之鄉！不執著成敗的生命極致航向",
       "performer": "master",
       "performerLabel": "太陽盛德導師"
     },
@@ -407,6 +343,14 @@
       "performerLabel": "太陽盛德導師"
     },
     {
+      "id": "dlANuCbaD7s",
+      "name": "記得你的好",
+      "repeat": 1,
+      "title": "〈記得你的好〉太陽盛德導師演唱版（和音版）",
+      "performer": "master",
+      "performerLabel": "太陽盛德導師"
+    },
+    {
       "id": "EemPDLQnf4w",
       "name": "選擇吧",
       "repeat": 1,
@@ -415,10 +359,10 @@
       "performerLabel": "太陽盛德導師"
     },
     {
-      "id": "Vxa7OZhX4N4",
-      "name": "香火",
+      "id": "2YbFA7_IBtQ",
+      "name": "順得上上籤",
       "repeat": 1,
-      "title": "〈香火〉太陽盛德導師演唱・原創正能量歌曲｜香火傳承、代代昌盛豐盛 (官方 MV)",
+      "title": "【心靈開運】太陽盛德導師〈順得上上籤〉一念感恩萬事圓滿如願！金光滿人間，萬道福門都開遍",
       "performer": "master",
       "performerLabel": "太陽盛德導師"
     },
@@ -427,6 +371,14 @@
       "name": "黃金人生巧安排",
       "repeat": 1,
       "title": "〈黃金人生巧安排〉太陽盛德導師演唱版",
+      "performer": "master",
+      "performerLabel": "太陽盛德導師"
+    },
+    {
+      "id": "-SA0-R20I2Y",
+      "name": "黃金旅程",
+      "repeat": 1,
+      "title": "〈黃金旅程〉太陽盛德導師演唱・原創正能量歌曲｜天地之光、開啟黃金旅程 (官方 MV)",
       "performer": "master",
       "performerLabel": "太陽盛德導師"
     },
@@ -447,20 +399,76 @@
       "performerLabel": "小骐"
     },
     {
-      "id": "o2D4DJh1_3c",
-      "name": "侍者",
+      "id": "_hAkhFeDKgo",
+      "name": "你點亮了我的生命",
       "repeat": 1,
-      "title": "演唱者：羽晶     歌曲名: 侍者    #太阳盛德导师创作​​​​​​ #正能量歌曲",
+      "title": "【心靈能量】〈你點亮了我的生命〉作詞/作曲：太陽盛德導師｜像那道光穿透所有的陰影，謝謝你點亮我生命的黎明【官方正版 MV】",
       "performer": "other",
-      "performerLabel": "羽晶"
+      "performerLabel": "【心靈能量】"
     },
     {
-      "id": "FimXRNwWJGA",
-      "name": "全心都是你",
+      "id": "ax1YKNQBJDM",
+      "name": "侍者",
       "repeat": 1,
-      "title": "〈全心都是你〉依蓮演唱・太陽盛德導師原創正能量歌曲｜讓光與愛填滿心扉 (Official AI Music Video)",
+      "title": "演唱者：又轩     歌曲名:  侍者  #太阳盛德导师创作​​​​​​ #正能量歌曲",
       "performer": "other",
-      "performerLabel": "全心都是你〉依蓮"
+      "performerLabel": "又轩"
+    },
+    {
+      "id": "OHAdGEoppVI",
+      "name": "侍者",
+      "repeat": 1,
+      "title": "演唱者：品蓁     歌曲名：侍者  #太阳盛德导师创作​​​​​​ #正能量歌曲",
+      "performer": "other",
+      "performerLabel": "品蓁"
+    },
+    {
+      "id": "I5WF9jvrqmI",
+      "name": "光境重生",
+      "repeat": 1,
+      "title": "【心靈覺醒】〈光境重生〉作詞：太陽盛德導師/張明玲｜原來不是人生難行，只是一路較真不停！與天地同頻，心田歸零【官方正版 MV】",
+      "performer": "other",
+      "performerLabel": "【心靈覺醒】"
+    },
+    {
+      "id": "SblJ-MTz7dQ",
+      "name": "出发",
+      "repeat": 1,
+      "title": "季泽《出发》 #太阳盛德导师创作​​​​​​ #正能量歌曲",
+      "performer": "other",
+      "performerLabel": "季泽"
+    },
+    {
+      "id": "Ux-1gTrYnzc",
+      "name": "出發",
+      "repeat": 1,
+      "title": "〈出發〉莉君演唱・太陽盛德導師原創正能量歌曲｜把握當下、航向幸福天涯 (官方 MV)",
+      "performer": "other",
+      "performerLabel": "出發〉莉君"
+    },
+    {
+      "id": "w0UG60UzJ0w",
+      "name": "加油",
+      "repeat": 1,
+      "title": "【熱血勵志】〈加油〉作詞/作曲：太陽盛德導師｜跌倒就拍拍衣袖再出手！加滿油向前走，每一步不白走終將有【官方正版 MV】",
+      "performer": "other",
+      "performerLabel": "【熱血勵志】"
+    },
+    {
+      "id": "Z93m3-Ourd0",
+      "name": "喜乐丰盛的富有",
+      "repeat": 1,
+      "title": "郑羽晶 《喜乐丰盛的富有》 #太阳盛德导师创作​​​​​​ #正能量歌曲 ​",
+      "performer": "other",
+      "performerLabel": "郑羽晶"
+    },
+    {
+      "id": "mvCum9ZY8cE",
+      "name": "圆缘",
+      "repeat": 1,
+      "title": "《圆缘》  #太阳盛德导师创作​​​​ #正能量歌曲",
+      "performer": "other",
+      "performerLabel": "其他演唱者"
     },
     {
       "id": "cGzEKPBA8rg",
@@ -469,6 +477,14 @@
       "title": "一首為世界而生的歌｜太陽盛德導師《大同》震撼登場",
       "performer": "other",
       "performerLabel": "一首為世界而生的歌｜太陽"
+    },
+    {
+      "id": "bHHOqRpElmY",
+      "name": "天地恩情",
+      "repeat": 1,
+      "title": "演唱者：品蓁     歌曲名:  天地恩情  #太阳盛德导师创作​​​​​​ #正能量歌曲",
+      "performer": "other",
+      "performerLabel": "品蓁"
     },
     {
       "id": "FVkpnHm14Nk",
@@ -487,12 +503,12 @@
       "performerLabel": "陈静"
     },
     {
-      "id": "XLUo9ZEPAa0",
-      "name": "天地的愛",
+      "id": "-NjJxRNAOEk",
+      "name": "天地码头",
       "repeat": 1,
-      "title": "〈天地的愛〉李佳潔演唱・太陽盛德導師原創正能量歌曲｜感受天地大愛、幸福花開 (官方 MV)",
+      "title": "璇璇 《天地码头》 #太阳盛德导师创作​ #正能量歌曲",
       "performer": "other",
-      "performerLabel": "天地的愛〉李佳潔"
+      "performerLabel": "璇璇"
     },
     {
       "id": "kjSvPWxoSZo",
@@ -503,14 +519,6 @@
       "performerLabel": "【心靈祝福】全新版"
     },
     {
-      "id": "TQ--bEK9Ob8",
-      "name": "天際",
-      "repeat": 1,
-      "title": "〈天際〉御風演唱・太陽盛德導師原創正能量歌曲｜逆風飛翔、振翅高飛 (Official AI Music Video)",
-      "performer": "other",
-      "performerLabel": "天際〉御風"
-    },
-    {
       "id": "k3dz0poskyE",
       "name": "夺标",
       "repeat": 1,
@@ -519,20 +527,28 @@
       "performerLabel": "小颖​"
     },
     {
-      "id": "gupy4tL3Ic8",
-      "name": "妈妈的话",
+      "id": "ajU_nsK3dx8",
+      "name": "好期待",
       "repeat": 1,
-      "title": "陆绍然《妈妈的话》 #太阳盛德导师创作​​​ #正能量歌曲",
+      "title": "郑羽晶《好期待》 #太阳盛德导师创作​​​ #正能量歌曲",
       "performer": "other",
-      "performerLabel": "陆绍然"
+      "performerLabel": "郑羽晶"
     },
     {
-      "id": "Y-phBNtdSac",
-      "name": "寄語",
+      "id": "092Ti5kFbIw",
+      "name": "宠爱",
       "repeat": 1,
-      "title": "🌸〈寄語〉🌸 太陽盛德導師演唱版",
+      "title": "演唱者：羽晶     歌曲名: 宠爱    #太阳盛德导师创作​​​​​​ #正能量歌曲",
       "performer": "other",
-      "performerLabel": "🌸"
+      "performerLabel": "羽晶"
+    },
+    {
+      "id": "ZwMbbfrin2o",
+      "name": "年輕",
+      "repeat": 1,
+      "title": "〈年輕〉依蓮演唱・太陽盛德導師原創正能量歌曲｜熱血重燃、活出最漂亮的模樣 (Official AI Music Video)",
+      "performer": "other",
+      "performerLabel": "年輕〉依蓮"
     },
     {
       "id": "B8mJw2_8kpU",
@@ -567,6 +583,14 @@
       "performerLabel": "雀儿"
     },
     {
+      "id": "GJRq3ZjKP1M",
+      "name": "忠告",
+      "repeat": 1,
+      "title": "演唱者：佳洁     歌曲名: 忠告    #太阳盛德导师创作​​​​​​ #正能量歌曲",
+      "performer": "other",
+      "performerLabel": "佳洁"
+    },
+    {
       "id": "NhExOPCobLc",
       "name": "快乐工厂",
       "repeat": 1,
@@ -589,6 +613,14 @@
       "title": "⭐〈感恩星空〉⭐ 太陽盛德導師演唱版",
       "performer": "other",
       "performerLabel": "⭐"
+    },
+    {
+      "id": "KsIrvP4rILc",
+      "name": "感恩星空",
+      "repeat": 1,
+      "title": "《感恩星空》 #太阳盛德导师创作​ #正能量歌曲​",
+      "performer": "other",
+      "performerLabel": "其他演唱者"
     },
     {
       "id": "Xp5THEBVRRA",
@@ -615,28 +647,12 @@
       "performerLabel": "Jenny"
     },
     {
-      "id": "E-Ng5O6qrdI",
-      "name": "我们的路",
-      "repeat": 1,
-      "title": "小骐 《我们的路》 #太阳盛德导师创作​​​​​​ #正能量歌曲 ​",
-      "performer": "other",
-      "performerLabel": "小骐"
-    },
-    {
       "id": "JnGn1OTlIcw",
       "name": "故事",
       "repeat": 1,
       "title": "【心靈勵志】全新版〈故事〉作詞/作曲：太陽盛德導師｜貫穿成功圓滿方程式，寫著寫著成諸好事，成就圓滿式【官方正版 MV】",
       "performer": "other",
       "performerLabel": "【心靈勵志】全新版"
-    },
-    {
-      "id": "tAMXvvYhSBE",
-      "name": "曙光",
-      "repeat": 1,
-      "title": "演唱者：又轩     歌曲名: 曙光    #太阳盛德导师创作​​​​​​ #正能量歌曲",
-      "performer": "other",
-      "performerLabel": "又轩"
     },
     {
       "id": "XhfVgTxpMLE",
@@ -647,12 +663,24 @@
       "performerLabel": "【心靈能量】"
     },
     {
-      "id": "k3uZcrPl3Ko",
-      "name": "爱的呼吸",
+      "id": "6OCwKGzPEME",
+      "name": "注入彩虹",
       "repeat": 1,
-      "title": "演唱者：Jenny     歌曲名:  爱的呼吸  #太阳盛德导师创作​​​​​​ #正能量歌曲",
+      "title": "Yuzzin Tam《注入彩虹》#太阳盛德导师创作 #正能量歌曲",
       "performer": "other",
-      "performerLabel": "Jenny"
+      "performerLabel": "其他演唱者",
+      "karaokeId": "EOSl5jSDApY",
+      "karaokeTitle": "〈注入彩虹〉伴奏版"
+    },
+    {
+      "id": "18owOLbX06Y",
+      "name": "注入彩虹",
+      "repeat": 1,
+      "title": "廖洁盈 《注入彩虹》 #太阳盛德导师创作​​​​​​ #正能量歌曲 ​",
+      "performer": "other",
+      "performerLabel": "廖洁盈",
+      "karaokeId": "EOSl5jSDApY",
+      "karaokeTitle": "〈注入彩虹〉伴奏版"
     },
     {
       "id": "KITvO3QmbaY",
@@ -661,6 +689,14 @@
       "title": "陈静 《珍惜》 #太阳盛德导师创作​​​​​​ #正能量歌曲 ​",
       "performer": "other",
       "performerLabel": "陈静"
+    },
+    {
+      "id": "rNEtNUzO7UY",
+      "name": "珍惜愛詞曲：演唱:太",
+      "repeat": 1,
+      "title": "珍惜愛  詞曲：太陽盛德 導師   演唱 : 太陽盛德 導師  摄影 : 张升荣",
+      "performer": "other",
+      "performerLabel": "其他演唱者"
     },
     {
       "id": "8Pa2LOqA2Yg",
@@ -679,6 +715,22 @@
       "performerLabel": "【心靈能量】"
     },
     {
+      "id": "rrkLXTj9Zi0",
+      "name": "精彩无限",
+      "repeat": 1,
+      "title": "演唱者：佳洁     歌曲名: 精彩无限    #太阳盛德导师创作​​​​​​ #正能量歌曲",
+      "performer": "other",
+      "performerLabel": "佳洁"
+    },
+    {
+      "id": "CxMsPv44uKs",
+      "name": "精彩無限",
+      "repeat": 1,
+      "title": "〈精彩無限〉李佳潔演唱・太陽盛德導師原創正能量歌曲｜把握當下、創造精彩無限 (官方 MV)",
+      "performer": "other",
+      "performerLabel": "精彩無限〉李佳潔"
+    },
+    {
       "id": "1zVfXZB_-K4",
       "name": "被爱",
       "repeat": 1,
@@ -687,18 +739,42 @@
       "performerLabel": "其他演唱者"
     },
     {
-      "id": "ChW6U_yfu4c",
-      "name": "邀你幸福",
+      "id": "8iPlfq2Fe-g",
+      "name": "被爱",
       "repeat": 1,
-      "title": "李佳洁 《邀你幸福》 #太阳盛德导师创作​​ #正能量歌曲",
+      "title": "宇婕 《被爱》 #太阳盛德导师创作​​​​​​ #正能量歌曲 ​",
       "performer": "other",
-      "performerLabel": "李佳洁"
+      "performerLabel": "宇婕"
+    },
+    {
+      "id": "XyinCFvPJgs",
+      "name": "裝進生命",
+      "repeat": 1,
+      "title": "〈裝進生命〉烏日高娃演唱・太陽盛德導師原創正能量歌曲｜把永恆的愛裝進生命 (官方 MV)",
+      "performer": "other",
+      "performerLabel": "裝進生命〉烏日高娃"
+    },
+    {
+      "id": "5EDaEv44mXs",
+      "name": "轻松",
+      "repeat": 1,
+      "title": "姿昀 《轻松》#太阳盛德导师创作​​​​​​ #正能量歌曲 ​",
+      "performer": "other",
+      "performerLabel": "姿昀"
+    },
+    {
+      "id": "bP54O1DRqjg",
+      "name": "逆風高飛",
+      "repeat": 1,
+      "title": "【心靈勵志】〈逆風高飛〉作詞：太陽盛德導師/張明玲｜作曲：太陽盛德導師｜原來逆風不是阻撓，正是蒼鷹振翅前兆【官方正版 MV】",
+      "performer": "other",
+      "performerLabel": "【心靈勵志】"
     }
   ],
   "counts": {
-    "master": 53,
-    "other": 33,
-    "total": 86
+    "master": 47,
+    "other": 48,
+    "total": 95
   },
   "queueNote": "注入彩虹、富有各×3 → 導師親唱各×1 → 其他演唱者各×1"
 }
