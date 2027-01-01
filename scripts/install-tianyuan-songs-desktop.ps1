@@ -1,5 +1,5 @@
-#Requires -Version 5.1
-# 安裝天圓文化歌曲電腦視窗捷徑
+﻿#Requires -Version 5.1
+# Install Tianyuan songs desktop shortcut.
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $local = Join-Path $here '..\docs\tianyuan-songs\desktop\install-shortcut.ps1'
